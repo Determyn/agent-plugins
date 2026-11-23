@@ -58,5 +58,15 @@ export default defineConfig({
     description: "Determyn's plugin for AI agents (preview).",
     claudeCategory: "sales",
   },
-  skills: [],
+  skills: [
+    {
+      name: "log-activity",
+      displayName: "Log activity",
+      shortDescription: "Log a call and its follow-ups, confirmed first",
+      explicitOnly: false,
+      writes: "confirmed",
+      references: ["rules", "data-model", "stages"],
+      geminiCommand: true,
+    },
+  ],
 })

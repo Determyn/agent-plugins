@@ -21,6 +21,7 @@ Coming with the ChatGPT directory listing.
 
 | Skill | What it does |
 | --- | --- |
+| `log-activity` | Log a call and its follow-ups, confirmed first |
 
 ## Sign-in and privacy
 

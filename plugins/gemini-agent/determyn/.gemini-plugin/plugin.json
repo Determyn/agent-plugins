@@ -26,5 +26,7 @@
     "meeting-prep",
     "determyn"
   ],
-  "skills": []
+  "skills": [
+    "./skills/determyn-log-activity/SKILL.md"
+  ]
 }

@@ -48,9 +48,6 @@ export function referenceDataIssues(data: SourceData, sources: ReferenceSources 
   const guided = Object.keys(sources.toolGuide)
   return [
     ...tools.filter((t) => !guided.includes(t)).map((t) => `tool-guide: no line for profile tool ${t}`),
-    ...guided
-      .filter((t) => !tools.includes(t) && !sources.heldBack.includes(t))
-      .map((t) => `tool-guide: ${t} is neither a profile tool nor held back`),
     ...sameKeys("labels.stageLabels", Object.keys(sources.stageLabels), data.enums.stage),
     ...sameKeys("labels.leadStatusLabels", Object.keys(sources.leadStatusLabels), data.enums.leadStatus),
     ...sameKeys("today-rules", sources.todayRules.map((r) => r.key), data.todayRuleKeys),
@@ -58,6 +55,15 @@ export function referenceDataIssues(data: SourceData, sources: ReferenceSources 
       r.enums.filter((e) => !data.enums[e]).map((e) => `data-model: ${r.record} names unknown enum ${e}`),
     ),
   ]
+}
+
+// A guide line for a tool outside the profile (cut, or a typo) is reported, never fatal:
+// a profile that loses a tool must still generate, with its if-tool blocks dropped.
+export function referenceNotices(data: SourceData, sources: ReferenceSources = SOURCES): string[] {
+  const tools = data.tools.map((t) => t.name)
+  return Object.keys(sources.toolGuide)
+    .filter((t) => !tools.includes(t) && !sources.heldBack.includes(t))
+    .map((t) => `tool-guide: ${t} isn't in the profile; its line is unused`)
 }
 
 function toolsMd(data: SourceData, sources: ReferenceSources): string {
@@ -142,6 +148,7 @@ export function renderReferences(
 ): Map<ReferenceId, string> {
   const issues = referenceDataIssues(model.data, sources)
   if (issues.length) throw new ReferenceDataError(issues)
+  for (const n of referenceNotices(model.data, sources)) notice(model, n)
   const rules = model.partials.get("rules")
   if (rules === undefined) throw new ReferenceDataError(["src/partials/rules.md is missing"])
   const ctx = {

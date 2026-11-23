@@ -1,6 +1,6 @@
 import { expect, test } from "vitest"
 import { buildModel } from "../generator/model.ts"
-import { referenceDataIssues, renderReferences, ReferenceDataError, SOURCES } from "../generator/references.ts"
+import { referenceDataIssues, referenceNotices, renderReferences, ReferenceDataError, SOURCES } from "../generator/references.ts"
 import { generateAll } from "../generator/generate.ts"
 import { fixtureData, fixtureInput, fixtureSkills, readText, realInput } from "./helpers/fixture.ts"
 
@@ -17,8 +17,14 @@ test("a profile tool without a guide line", () => {
   expect(issues({}, { ...data, tools: [...data.tools, extra] })).toContain("get_widget")
 })
 
-test("a guide line for a tool outside the profile", () => {
-  expect(issues({ toolGuide: { ...SOURCES.toolGuide, get_widgets: "x" } })).toContain("get_widgets")
+test("a guide line for a tool outside the profile is a notice, not an error", () => {
+  const sources = { ...SOURCES, toolGuide: { ...SOURCES.toolGuide, get_widgets: "x" } }
+  expect(referenceDataIssues(data, sources)).toEqual([])
+  expect(referenceNotices(data, sources)).toEqual(["tool-guide: get_widgets isn't in the profile; its line is unused"])
+  const model = buildModel(fixtureInput())
+  renderReferences(model, (b) => b, sources)
+  expect(model.notices).toContain("tool-guide: get_widgets isn't in the profile; its line is unused")
+  expect(referenceNotices(data)).toEqual([]) // held-back tools stay quiet
 })
 
 test("a missing stage label", () => {

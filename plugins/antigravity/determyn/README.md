@@ -16,6 +16,7 @@ agy plugin install https://github.com/Determyn/agent-plugins/tree/main/plugins/a
 
 | Skill | What it does |
 | --- | --- |
+| `log-activity` | Log a call and its follow-ups, confirmed first |
 
 ## Sign-in and privacy
 

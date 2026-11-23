@@ -2,6 +2,8 @@
 
 Determyn is the user's CRM: accounts, contacts, leads, deals, tasks, activities, meetings and email threads. The `determyn` MCP server gives you its tools, and these skills do the daily work:
 
+- `determyn-log-activity`: Log a call and its follow-ups, confirmed first
+
 ## Rules
 
 - **Reads run freely. Writes wait for a yes.** Before any change, show one preview of each record's current and proposed values and ask "yes / edit / skip". Write only after a yes, then read the record back and report what changed, with its link. Never retry a failed write on your own.

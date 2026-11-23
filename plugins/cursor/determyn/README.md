@@ -14,6 +14,7 @@ Once listed: `/add-plugin determyn`. Until then, [add the MCP server to Cursor](
 
 | Skill | What it does |
 | --- | --- |
+| `log-activity` | Log a call and its follow-ups, confirmed first |
 
 ## Sign-in and privacy
 

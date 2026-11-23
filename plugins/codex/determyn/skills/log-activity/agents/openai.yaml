@@ -1,0 +1,3 @@
+interface:
+  display_name: "Log activity"
+  short_description: "Log a call and its follow-ups, confirmed first"

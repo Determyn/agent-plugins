@@ -8,6 +8,7 @@ Determyn's plugin puts your Determyn CRM inside the AI agent you already use: Cl
 
 | Skill | What it does | Changes data? |
 | --- | --- | --- |
+| `log-activity` | Log a call and its follow-ups, confirmed first | yes, after your yes |
 
 In Gemini CLI, the Gemini Agent and `npx skills`, each skill's name starts with `determyn-` (for example `determyn-daily-brief`).
 
