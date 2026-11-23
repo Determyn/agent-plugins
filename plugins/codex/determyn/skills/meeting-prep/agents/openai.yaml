@@ -1,0 +1,3 @@
+interface:
+  display_name: "Meeting prep"
+  short_description: "Prep for a meeting with Determyn context"

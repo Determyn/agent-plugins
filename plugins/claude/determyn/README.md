@@ -31,6 +31,7 @@ To add only the connector: [add Determyn as a custom connector](https://claude.a
 
 | Skill | What it does |
 | --- | --- |
+| `meeting-prep` | Prep for a meeting with Determyn context |
 | `log-activity` | Log a call and its follow-ups, confirmed first |
 
 ## Sign-in and privacy

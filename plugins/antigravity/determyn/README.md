@@ -16,6 +16,7 @@ agy plugin install https://github.com/Determyn/agent-plugins/tree/main/plugins/a
 
 | Skill | What it does |
 | --- | --- |
+| `meeting-prep` | Prep for a meeting with Determyn context |
 | `log-activity` | Log a call and its follow-ups, confirmed first |
 
 ## Sign-in and privacy

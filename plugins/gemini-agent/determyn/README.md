@@ -14,6 +14,7 @@ Gemini Enterprise admins add it from Google's Gemini plugin marketplace once it'
 
 | Skill | What it does |
 | --- | --- |
+| `determyn-meeting-prep` | Prep for a meeting with Determyn context |
 | `determyn-log-activity` | Log a call and its follow-ups, confirmed first |
 
 ## Sign-in and privacy

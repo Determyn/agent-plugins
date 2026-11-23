@@ -60,6 +60,15 @@ export default defineConfig({
   },
   skills: [
     {
+      name: "meeting-prep",
+      displayName: "Meeting prep",
+      shortDescription: "Prep for a meeting with Determyn context",
+      explicitOnly: false,
+      writes: "none",
+      references: ["rules", "data-model", "stages"],
+      geminiCommand: true,
+    },
+    {
       name: "log-activity",
       displayName: "Log activity",
       shortDescription: "Log a call and its follow-ups, confirmed first",
