@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "determyn",
+  "version": "0.1.0",
+  "description": "Work your Determyn CRM from your AI agent: a morning brief, meeting prep and logging calls with follow-ups. Reads run freely; every write is shown first and waits for your yes. Email is drafted, never sent.",
+  "author": {
+    "name": "Determyn",
+    "email": "support@determyn.com",
+    "url": "https://determyn.com"
+  },
+  "homepage": "https://determyn.com",
+  "repository": "https://github.com/Determyn/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "crm",
+    "sales",
+    "pipeline",
+    "revops",
+    "meeting-prep",
+    "determyn"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Determyn",
+        "shortDescription": "Your CRM, inside your agent",
+        "longDescription": "Determyn brings your CRM into the agent you already use. Ask for your morning brief, prepare for a meeting with the account, the deal and the people in the room, or log a call with its follow-up tasks. Reads run freely. Every change is shown to you first and waits for your yes, and email is only ever drafted for you to send from Determyn. You sign in with your Determyn account, and the agent sees only what you can see in the app.",
+        "developerName": "Determyn",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://determyn.com",
+        "supportURL": "https://determyn.com/support",
+        "privacyPolicyURL": "https://determyn.com/privacy",
+        "termsOfServiceURL": "https://determyn.com/terms",
+        "defaultPrompt": [
+          "Give me my morning brief",
+          "Prep me for my next meeting",
+          "Log my last call and set a follow-up"
+        ],
+        "brandColor": "#4B177E",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
