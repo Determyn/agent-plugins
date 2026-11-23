@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Shape and host limits of src/plugin.config.ts. Cross-field rules live in generator/config.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "displayName",
+    "version",
+    "preview",
+    "description",
+    "antigravityDescription",
+    "registryDescription",
+    "openai",
+    "suggestedPrompts",
+    "author",
+    "homepage",
+    "repository",
+    "license",
+    "keywords",
+    "links",
+    "mcp",
+    "brand",
+    "marketplace",
+    "skills"
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "email": { "type": "string", "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName", "shortDescription", "explicitOnly", "writes", "references", "geminiCommand"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "explicitOnly": { "type": "boolean" },
+        "writes": { "enum": ["none", "confirmed", "draft"] },
+        "references": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["rules", "tools", "data-model", "stages", "today-rules"] }
+        },
+        "geminiCommand": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "name": { "const": "determyn" },
+    "displayName": { "const": "Determyn" },
+    "version": { "type": "string" },
+    "preview": { "type": "boolean" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "antigravityDescription": { "type": "string", "minLength": 120, "maxLength": 160 },
+    "registryDescription": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "openai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shortDescription", "longDescription", "developerName", "category", "capabilities", "defaultPrompts"],
+      "properties": {
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "longDescription": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "developerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "const": "Business & Operations" },
+        "capabilities": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        },
+        "defaultPrompts": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+        },
+        "onboardingSkill": { "type": "string", "minLength": 1 }
+      }
+    },
+    "suggestedPrompts": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "email", "url"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "email": { "$ref": "#/definitions/email" },
+        "url": { "$ref": "#/definitions/url" }
+      }
+    },
+    "homepage": { "$ref": "#/definitions/url" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "name", "branch"],
+      "properties": {
+        "owner": { "const": "Determyn" },
+        "name": { "const": "agent-plugins" },
+        "branch": { "const": "main" }
+      }
+    },
+    "license": { "const": "Apache-2.0" },
+    "keywords": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["website", "documentation", "support", "privacyPolicy", "termsOfService", "securityEmail"],
+      "properties": {
+        "website": { "$ref": "#/definitions/url" },
+        "documentation": { "$ref": "#/definitions/url" },
+        "support": { "$ref": "#/definitions/url" },
+        "privacyPolicy": { "$ref": "#/definitions/url" },
+        "termsOfService": { "$ref": "#/definitions/url" },
+        "securityEmail": { "$ref": "#/definitions/email" }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["serverName", "url", "registryName"],
+      "properties": {
+        "serverName": { "const": "determyn" },
+        "url": { "const": "https://mcp.determyn.com/mcp" },
+        "registryName": { "const": "com.determyn/crm" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color", "icon"],
+      "properties": {
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "icon": { "const": "src/assets/icon.png" }
+      }
+    },
+    "marketplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName", "description", "claudeCategory"],
+      "properties": {
+        "name": { "const": "determyn" },
+        "displayName": { "const": "Determyn" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "claudeCategory": { "const": "sales" }
+      }
+    },
+    "skills": { "type": "array", "items": { "$ref": "#/definitions/skill" } }
+  }
+}
