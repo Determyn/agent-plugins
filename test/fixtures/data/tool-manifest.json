@@ -19,21 +19,6 @@
       }
     },
     {
-      "name": "update_account",
-      "title": "Update Account",
-      "requiredScope": "crm.write",
-      "scopesNeeded": [
-        "crm.read",
-        "crm.write"
-      ],
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
       "name": "get_contact",
       "title": "Get Contact",
       "requiredScope": "crm.read",
@@ -57,21 +42,6 @@
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "update_contact",
-      "title": "Update Contact",
-      "requiredScope": "crm.write",
-      "scopesNeeded": [
-        "crm.read",
-        "crm.write"
-      ],
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       }
@@ -105,21 +75,6 @@
       }
     },
     {
-      "name": "update_opportunity",
-      "title": "Update Opportunity",
-      "requiredScope": "crm.write",
-      "scopesNeeded": [
-        "crm.read",
-        "crm.write"
-      ],
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
       "name": "get_opportunity_contact_roles",
       "title": "Get Opportunity Contact Roles",
       "requiredScope": "crm.read",
@@ -143,21 +98,6 @@
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "update_lead",
-      "title": "Update Lead",
-      "requiredScope": "crm.write",
-      "scopesNeeded": [
-        "crm.read",
-        "crm.write"
-      ],
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       }

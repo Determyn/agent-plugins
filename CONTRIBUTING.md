@@ -5,7 +5,7 @@ Thanks for helping. This repository holds Determyn's plugin for AI agents: one h
 ## How it works
 
 - `src/` is the source: `plugin.config.ts` (names, version, descriptions, links), `skills/` (one `SKILL.md` per skill), `partials/` (text shared by skills), `references/` (the data behind each skill's `references/` files) and `context/` (templates for the READMEs, `AGENTS.md`, `GEMINI.md` and the Cursor rule).
-- `data/` holds the outside tool profile, the enums and the Do today rule keys. Determyn syncs it from its private side with `npm run sync:data`; please don't edit it. If something there looks wrong, open an issue.
+- `data/` holds the outside tool profile, the enums and the Do today rule keys. Determyn syncs it from its private side with `npm run sync:data`; please don't edit it. If something there looks wrong, open an issue. A tool reaches the packages only once it's on the reviewed allowlist, `PROFILE_TOOLS` in `generator/data.ts`: the sync and the generator refuse a profile tool that isn't on it, an allowlisted tool that's missing, and any delete, send, bulk, refresh or calendar-write tool even if it's listed.
 - `generator/` renders everything else: `plugins/<host>/determyn/`, the root `skills/`, `commands/`, `GEMINI.md`, `gemini-extension.json`, `server.json`, the marketplace files, `README.md` and `AGENTS.md`. Never edit generated files by hand: change `src/` and run `npm run generate`.
 
 ## Checks

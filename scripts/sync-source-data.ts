@@ -6,7 +6,7 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { pathToFileURL } from "node:url"
-import { DATA_FILES, loadSourceData, type ProfileTool } from "../generator/data.ts"
+import { DATA_FILES, loadSourceData, PROFILE_TOOLS, type ProfileTool } from "../generator/data.ts"
 
 export interface SyncOptions {
   mcpDir: string
@@ -14,6 +14,7 @@ export interface SyncOptions {
   backendDir: string
   backendRef: string
   out: string
+  allowlist?: readonly string[] // the reviewed profile; PROFILE_TOOLS unless a test passes its own
 }
 
 const COMMENT = "Synced from Determyn's private side by npm run sync:data. Don't edit by hand."
@@ -114,7 +115,7 @@ export function syncSourceData(opts: SyncOptions): Map<string, string> {
   const staging = mkdtempSync(join(tmpdir(), "determyn-sync-"))
   try {
     for (const [name, text] of files) writeFileSync(join(staging, name), text)
-    loadSourceData(staging)
+    loadSourceData(staging, opts.allowlist ?? PROFILE_TOOLS)
   } finally {
     rmSync(staging, { recursive: true, force: true })
   }

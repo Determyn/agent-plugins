@@ -69,7 +69,7 @@ function repo(files: Record<string, string>): string {
 function repos(tools: unknown[]) {
   const mcpDir = repo({ "tool-manifest.json": manifest(tools), "src/utils/enums.ts": ENUMS_TS })
   const backendDir = repo({ "src/main/java/x/RuleKey.java": RULE_KEY_JAVA, "src/main/java/x/Other.java": "class Other {}\n" })
-  return { mcpDir, backendDir, mcpRef: "main", backendRef: "main" }
+  return { mcpDir, backendDir, mcpRef: "main", backendRef: "main", allowlist: ["get_account", "create_task", "get_contact"] }
 }
 const FIVE = [
   entry("get_account", true),
@@ -146,4 +146,11 @@ test("the output names no private path or repo", () => {
   const opts = repos(FIVE)
   const files = syncSourceData({ ...opts, out: mkdtempSync(join(tmpdir(), "determyn-out-")) })
   for (const text of files.values()) expect(text).not.toMatch(/src\/main|RuleKey\.java|backend|com\.example|toolset/)
+})
+
+test("refuses a profile tool that isn't on the reviewed allowlist, and writes nothing", () => {
+  const opts = repos([...FIVE, entry("get_widgets", true)])
+  const out = mkdtempSync(join(tmpdir(), "determyn-out-"))
+  expect(() => syncSourceData({ ...opts, out })).toThrow(/get_widgets isn't on the reviewed allowlist/)
+  expect(readdirSync(out)).toEqual([])
 })

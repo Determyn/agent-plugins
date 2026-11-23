@@ -112,8 +112,10 @@ export function fixtureSkills(): SourceSkill[] {
   })
 }
 
+// The profile as synced, plus the held-back update_* tools, so if-tool blocks run both ways.
 export function fixtureData(): SourceData {
-  return loadSourceData("test/fixtures/data")
+  const data = loadSourceData("test/fixtures/data")
+  return { ...data, tools: [...data.tools, ...UPDATE_TOOLS] }
 }
 
 // The real config with its skills replaced by the three fixture skills; fixture data.
