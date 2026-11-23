@@ -47,3 +47,9 @@ test("a dev build installs from its own marketplace name and URL", () => {
   expect(installMarkdown(dev, "claude-code")).toContain("/plugin install determyn@determyn-dev")
   expect(installMarkdown(dev, "mcp")).toContain("https://mcp.example.test/mcp")
 })
+
+test("Cursor keeps the deeplink and adds a plain fallback", () => {
+  const cursor = installMarkdown(model, "cursor")
+  expect(cursor).toContain(cursorMcpLink(model.mcpUrl))
+  expect(cursor).toContain('"mcpServers": { "determyn": { "url": "https://mcp.determyn.com/mcp" } }')
+})

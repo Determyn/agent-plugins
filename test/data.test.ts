@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { expect, test } from "vitest"
-import { isWriteTool, loadSourceData, type ProfileTool } from "../generator/data.ts"
+import { isWriteTool, loadSourceData, NEVER_IN_PROFILE, type ProfileTool } from "../generator/data.ts"
 
 const FIXTURES = "test/fixtures/data"
 
@@ -75,4 +75,9 @@ test("isWriteTool: the read-only hint decides", () => {
   expect(isWriteTool(byName("create_email_draft"))).toBe(true)
   expect(isWriteTool(byName("suggest_email"))).toBe(false) // readOnlyHint true in the manifest
   expect(isWriteTool(byName("get_account"))).toBe(false)
+})
+
+test("the never-in-profile guard is generic: it names no tool", () => {
+  expect(NEVER_IN_PROFILE.map(String)).toEqual(["/^delete_/", "/^send_/", "/^bulk_/", "/^refresh_/"])
+  expect(() => loadWith({ manifest: (m) => m.tools.push(tool("bulk_update_deals")) })).toThrow(/never in the profile/)
 })

@@ -72,6 +72,10 @@ export function installMarkdown(model: Model, target: InstallTarget): string {
     chatgpt: "Coming with the ChatGPT directory listing.",
     cursor: [
       `Once listed: \`/add-plugin ${plugin}\`. Until then, [add the MCP server to Cursor](${cursorMcpLink(model.mcpUrl)}), or import \`${slug}\` as a team marketplace.`,
+      "",
+      "If the link doesn't open Cursor, add this to Cursor's `mcp.json` yourself:",
+      "",
+      code(`{ "mcpServers": { "${model.config.mcp.serverName}": { "url": "${model.mcpUrl}" } } }`),
     ].join("\n"),
     "copilot-cli": code(`copilot plugin marketplace add ${slug}`, `copilot plugin install ${id}`),
     vscode: `[Install in VS Code](${vscodeInstallLink(slug, plugin)}).`,

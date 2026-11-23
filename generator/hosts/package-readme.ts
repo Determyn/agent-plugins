@@ -16,7 +16,7 @@ export const PACKAGE_TARGETS: Record<PackageHost, InstallTarget[]> = {
 
 // Until launch the server refuses every connection as not available.
 export function previewBanner(): string {
-  return '> **Preview.** Determyn for AI agents isn\'t open yet. You can install it today, but until launch, connecting answers "Determyn for AI agents isn\'t available yet." Watch this repository for the launch.'
+  return '> **Preview.** Determyn for AI agents isn\'t open yet. You can install it today, but until launch, connecting to Determyn fails with a "not available" error. Watch this repository for the launch.'
 }
 
 export function skillsTable(model: Model, style: NameStyle): string {

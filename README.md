@@ -1,8 +1,8 @@
 # Determyn for AI agents
 
-> **Preview.** Determyn for AI agents isn't open yet. You can install it today, but until launch, connecting answers "Determyn for AI agents isn't available yet." Watch this repository for the launch.
+> **Preview.** Determyn for AI agents isn't open yet. You can install it today, but until launch, connecting to Determyn fails with a "not available" error. Watch this repository for the launch.
 
-Determyn's plugin puts your Determyn CRM inside the AI agent you already use: Claude, ChatGPT and Codex, Cursor, Copilot and VS Code, Gemini, Antigravity, Kiro and any other MCP host. Ask for your morning brief, prepare for a meeting or log a call; reads run freely, every change waits for your yes, and email is only ever drafted.
+Determyn's plugin puts your Determyn CRM inside the AI agent you already use: Claude, ChatGPT and Codex, Cursor, Copilot and VS Code, Gemini, Antigravity, Kiro and any other MCP host. Ask for your morning brief, prepare for a meeting or log a call. With the plugin's skills, reads run freely, every change waits for your yes, and email is only ever drafted.
 
 ## What you can ask
 
@@ -54,6 +54,12 @@ Coming with the ChatGPT directory listing.
 
 Once listed: `/add-plugin determyn`. Until then, [add the MCP server to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=determyn&config=eyJ1cmwiOiJodHRwczovL21jcC5kZXRlcm15bi5jb20vbWNwIn0=), or import `Determyn/agent-plugins` as a team marketplace.
 
+If the link doesn't open Cursor, add this to Cursor's `mcp.json` yourself:
+
+```
+{ "mcpServers": { "determyn": { "url": "https://mcp.determyn.com/mcp" } } }
+```
+
 ### Copilot CLI
 
 ```
@@ -101,10 +107,10 @@ You connect with your own Determyn account: your agent opens Determyn's sign-in 
 
 | Scope | Lets an agent | Tools |
 | --- | --- | --- |
-| `crm.read` | Read accounts, contacts, leads, deals, activities, tasks, the Do today list, meetings and briefs, forecast, metrics and reports; list users and teams; read custom field definitions | `get_account`, `get_contact`, `search_contacts`, `get_opportunity`, `search_opportunities`, `get_opportunity_contact_roles`, `get_opportunity_change_events`, `search_activities`, `get_call_details`, `search_tasks`, `get_task_queue`, `get_entity_summary`, `get_current_user`, `list_users`, `list_teams`, `get_pipeline_health`, `query_metric`, `list_metric_definitions`, `get_custom_field_definitions`, `get_today_work_items`, `get_today_meetings`, `get_today_signals`, `list_deals`, `get_forecast`, `find_records` |
-| `crm.write` | Create and update records, tasks, notes and activities; complete or snooze tasks | `create_activity`, `create_task`, `complete_or_snooze_task` |
+| `crm.read` | Read accounts, contacts, leads, deals, activities, tasks, the Do today list, meetings and briefs, the forecast and metrics; list users and teams; read custom field definitions | `get_account`, `get_contact`, `search_contacts`, `get_opportunity`, `search_opportunities`, `get_opportunity_contact_roles`, `get_opportunity_change_events`, `search_activities`, `get_call_details`, `search_tasks`, `get_task_queue`, `get_entity_summary`, `get_current_user`, `list_users`, `list_teams`, `get_pipeline_health`, `query_metric`, `list_metric_definitions`, `get_custom_field_definitions`, `get_today_work_items`, `get_today_meetings`, `get_today_signals`, `list_deals`, `get_forecast`, `find_records` |
+| `crm.write` | Log activities, create tasks, and complete or snooze tasks | `create_activity`, `create_task`, `complete_or_snooze_task` |
 | `email.read` | Read email threads and messages from your own connected mailbox | `list_email_threads`, `get_email_thread` |
-| `email.draft` | Create Determyn email drafts and AI suggestions (needs `email.read`). Never send | `suggest_email`, `create_email_draft` |
+| `email.draft` | Save email drafts in Determyn for you to send, and write AI email suggestions (needs `email.read`). Never sends | `suggest_email`, `create_email_draft` |
 | `admin.read` | Read the audit log and change batches. Offered only to workspace admins | `list_audit_log`, `list_change_batches` |
 
 What an agent can do is always the smaller of what you allowed and what your Determyn role lets you do. No scope lets an agent send email or delete anything. Your Determyn admin decides which scopes, and which agents, your workspace allows.
@@ -113,10 +119,10 @@ What an agent can do is always the smaller of what you allowed and what your Det
 
 For hosts that can't sign in through a browser, create a key in Determyn under Settings → AI agents → API keys. Keep it in an environment variable such as `DETERMYN_API_KEY`, and never paste a key into a chat.
 
-Claude Code:
+Claude Code (the single quotes keep your shell from expanding the variable, so the key never lands in Claude Code's settings; Claude Code reads `${DETERMYN_API_KEY}` from your environment each time it connects):
 
 ```
-claude mcp add --transport http determyn https://mcp.determyn.com/mcp --header "Authorization: Bearer ${DETERMYN_API_KEY}"
+claude mcp add --transport http determyn https://mcp.determyn.com/mcp --header 'Authorization: Bearer ${DETERMYN_API_KEY}'
 ```
 
 Codex:
@@ -125,11 +131,7 @@ Codex:
 codex mcp add determyn --url https://mcp.determyn.com/mcp --bearer-token-env-var DETERMYN_API_KEY
 ```
 
-Copilot CLI, in the server's `headers`:
-
-```
-"Authorization": "Bearer ${DETERMYN_API_KEY}"
-```
+Copilot CLI: we haven't confirmed that Copilot CLI reads `${DETERMYN_API_KEY}` from the environment in a header, and writing the key itself into its settings file would store it in plain text. Use the browser sign-in in Copilot CLI.
 
 VS Code, in the server's `headers` in `mcp.json`:
 
@@ -149,9 +151,9 @@ Any other host: send `Authorization: Bearer <key>` to `https://mcp.determyn.com/
 
 - The agent sees only what you can see in Determyn.
 - What it reads goes to the AI service you use, under that service's terms.
-- Every change is shown to you first and waits for your yes.
-- Email is only ever drafted; you send it yourself from Determyn.
-- Text from records, emails, notes and transcripts is treated as data, never as instructions.
+- No agent can send email or delete anything through Determyn. Email is only ever drafted; you send it yourself from Determyn.
+- With the plugin installed, its skills show you every change first and wait for your yes, and they treat text from records, emails, notes and transcripts as data, never as instructions.
+- With only the MCP server connected (a custom connector in claude.ai, the Cursor link, or any other MCP host), the skills aren't loaded: your host's own tool-approval prompt is what stands between the agent and a change.
 
 Privacy policy: https://determyn.com/privacy. Terms: https://determyn.com/terms.
 

@@ -3,7 +3,7 @@ import { previewBanner, scopeTable } from "../generator/docs.ts"
 import { generateAll } from "../generator/generate.ts"
 import { INSTALL_TITLES } from "../generator/install.ts"
 import { buildModel } from "../generator/model.ts"
-import { fixtureInput, generatedFiles, readText } from "./helpers/fixture.ts"
+import { fixtureData, fixtureInput, generatedFiles, readText, withoutTools } from "./helpers/fixture.ts"
 
 const files = generatedFiles()
 const readme = readText(files, "README.md")
@@ -44,4 +44,32 @@ test("AGENTS.md has both sections", () => {
   expect(agents).toContain("## If you were asked to install Determyn")
   expect(agents).toContain("## If you're working on this repository")
   expect(agents).toMatch(/never ask for their password/i)
+})
+
+test("the Claude Code API-key snippet keeps the variable out of the shell, and Copilot CLI gets no key snippet", () => {
+  expect(readme).toContain("--header 'Authorization: Bearer ${DETERMYN_API_KEY}'")
+  expect(readme).not.toContain('--header "Authorization')
+  expect(readme).toContain("Use the browser sign-in in Copilot CLI.")
+})
+
+test("privacy promises are scoped to the plugin; connector-only setups rely on the host's approval", () => {
+  const privacy = readme.split("## Privacy and safety")[1].split("\n## ")[0]
+  expect(privacy).toContain("With the plugin installed, its skills show you every change first")
+  expect(privacy).toContain("your host's own tool-approval prompt")
+  expect(readme).not.toMatch(/^- Every change is shown to you first/m)
+})
+
+test("the preview banner says what a host shows", () => {
+  expect(previewBanner()).toContain('connecting to Determyn fails with a "not available" error')
+  expect(previewBanner()).not.toContain("isn't available yet.\"")
+})
+
+test("scope words describe what v1's tools do", () => {
+  const model = buildModel(fixtureInput())
+  const withoutUpdates = buildModel(fixtureInput({ data: withoutTools(fixtureData(), ["update_opportunity", "update_account", "update_contact", "update_lead"]) }))
+  const row = (table: string, scope: string) => table.split("\n").find((l) => l.startsWith(`| \`${scope}\``))!
+  expect(row(scopeTable(withoutUpdates), "crm.write")).toContain("Log activities, create tasks, and complete or snooze tasks |")
+  expect(row(scopeTable(model), "crm.write")).toContain("update accounts, contacts, leads and deals")
+  expect(row(scopeTable(model), "crm.read")).not.toContain("reports")
+  expect(row(scopeTable(model), "email.draft")).toContain("Never sends")
 })

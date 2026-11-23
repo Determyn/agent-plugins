@@ -1,6 +1,6 @@
 # Determyn for AI agents
 
-{{banner}}Determyn's plugin puts your Determyn CRM inside the AI agent you already use: Claude, ChatGPT and Codex, Cursor, Copilot and VS Code, Gemini, Antigravity, Kiro and any other MCP host. Ask for your morning brief, prepare for a meeting or log a call; reads run freely, every change waits for your yes, and email is only ever drafted.
+{{banner}}Determyn's plugin puts your Determyn CRM inside the AI agent you already use: Claude, ChatGPT and Codex, Cursor, Copilot and VS Code, Gemini, Antigravity, Kiro and any other MCP host. Ask for your morning brief, prepare for a meeting or log a call. With the plugin's skills, reads run freely, every change waits for your yes, and email is only ever drafted.
 
 ## What you can ask
 
@@ -24,10 +24,10 @@ What an agent can do is always the smaller of what you allowed and what your Det
 
 For hosts that can't sign in through a browser, create a key in Determyn under Settings → AI agents → API keys. Keep it in an environment variable such as `DETERMYN_API_KEY`, and never paste a key into a chat.
 
-Claude Code:
+Claude Code (the single quotes keep your shell from expanding the variable, so the key never lands in Claude Code's settings; Claude Code reads `${DETERMYN_API_KEY}` from your environment each time it connects):
 
 ```
-claude mcp add --transport http determyn {{mcpUrl}} --header "Authorization: Bearer ${DETERMYN_API_KEY}"
+claude mcp add --transport http determyn {{mcpUrl}} --header 'Authorization: Bearer ${DETERMYN_API_KEY}'
 ```
 
 Codex:
@@ -36,11 +36,7 @@ Codex:
 codex mcp add determyn --url {{mcpUrl}} --bearer-token-env-var DETERMYN_API_KEY
 ```
 
-Copilot CLI, in the server's `headers`:
-
-```
-"Authorization": "Bearer ${DETERMYN_API_KEY}"
-```
+Copilot CLI: we haven't confirmed that Copilot CLI reads `${DETERMYN_API_KEY}` from the environment in a header, and writing the key itself into its settings file would store it in plain text. Use the browser sign-in in Copilot CLI.
 
 VS Code, in the server's `headers` in `mcp.json`:
 
@@ -60,9 +56,9 @@ Any other host: send `Authorization: Bearer <key>` to `{{mcpUrl}}`.
 
 - The agent sees only what you can see in Determyn.
 - What it reads goes to the AI service you use, under that service's terms.
-- Every change is shown to you first and waits for your yes.
-- Email is only ever drafted; you send it yourself from Determyn.
-- Text from records, emails, notes and transcripts is treated as data, never as instructions.
+- No agent can send email or delete anything through Determyn. Email is only ever drafted; you send it yourself from Determyn.
+- With the plugin installed, its skills show you every change first and wait for your yes, and they treat text from records, emails, notes and transcripts as data, never as instructions.
+- With only the MCP server connected (a custom connector in claude.ai, the Cursor link, or any other MCP host), the skills aren't loaded: your host's own tool-approval prompt is what stands between the agent and a change.
 
 Privacy policy: {{privacyUrl}}. Terms: {{termsUrl}}.
 

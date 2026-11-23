@@ -5,7 +5,7 @@
 1. Find your host in the Install section of `README.md` and run its commands as written.
 2. Let the user sign in themselves, in their browser. Never ask for their password or a sign-in code.
 3. If the user wants to use an API key, have them set `DETERMYN_API_KEY` in their own environment and use the API-key snippet for your host. Never print, log or repeat the key.
-4. The MCP server is `https://mcp.determyn.com/mcp` (Streamable HTTP). While Determyn for AI agents is in preview, connecting may answer that it isn't available yet; that is expected.
+4. The MCP server is `https://mcp.determyn.com/mcp` (Streamable HTTP). While Determyn for AI agents is in preview, connecting fails with a not-available error; that is expected until launch.
 
 ## If you're working on this repository
 
