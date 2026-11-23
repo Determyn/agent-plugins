@@ -60,6 +60,15 @@ export default defineConfig({
   },
   skills: [
     {
+      name: "daily-brief",
+      displayName: "Daily brief",
+      shortDescription: "Your morning brief from Determyn",
+      explicitOnly: false,
+      writes: "none",
+      references: ["rules", "today-rules", "stages"],
+      geminiCommand: true,
+    },
+    {
       name: "meeting-prep",
       displayName: "Meeting prep",
       shortDescription: "Prep for a meeting with Determyn context",

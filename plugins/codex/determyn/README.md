@@ -21,6 +21,7 @@ Coming with the ChatGPT directory listing.
 
 | Skill | What it does |
 | --- | --- |
+| `daily-brief` | Your morning brief from Determyn |
 | `meeting-prep` | Prep for a meeting with Determyn context |
 | `log-activity` | Log a call and its follow-ups, confirmed first |
 
