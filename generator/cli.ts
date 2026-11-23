@@ -2,7 +2,10 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { lintSkills } from "./checks/lint-skills.ts"
+import { denylistProblem, readDenylist, scanHistory, scanRepo, type Finding } from "./checks/public-safety.ts"
 import { checkSchemas } from "./checks/schemas.ts"
+import { checkVersion } from "./checks/version.ts"
+import { loadConfig } from "./config.ts"
 import { checkFiles, writeFiles } from "./files.ts"
 import { formatIssue } from "./issues.ts"
 import { generateAll } from "./generate.ts"
@@ -61,6 +64,32 @@ const commands: Record<string, Command> = {
     const issues = lintSkills(model, generateAll(model), { root: ROOT })
     for (const issue of issues) console.log(formatIssue(issue))
     return issues.length ? 1 : 0
+  },
+  async public(args) {
+    const { values } = parseArgs({ args, options: { history: { type: "string" }, denylist: { type: "string" } } })
+    const config = await loadConfig(ROOT)
+    const opts = { emails: [config.author.email, config.links.securityEmail], extra: [] as RegExp[] }
+    if (values.denylist) {
+      const problem = denylistProblem(ROOT, values.denylist)
+      if (problem) {
+        console.error(`public: ${problem}`)
+        return 1
+      }
+      opts.extra = readDenylist(values.denylist)
+    }
+    const findings: Finding[] = [...scanRepo(ROOT, opts), ...(values.history ? scanHistory(ROOT, values.history, opts) : [])]
+    for (const f of findings) console.log(`${f.path}:${f.line}  ${f.rule}  ${f.match}`)
+    return findings.length ? 1 : 0
+  },
+  async version(args) {
+    const { values } = parseArgs({ args, options: { base: { type: "string" } } })
+    if (!values.base) {
+      console.error("usage: version --base <ref>")
+      return 2
+    }
+    const problems = checkVersion(ROOT, values.base)
+    for (const p of problems) console.log(p)
+    return problems.length ? 1 : 0
   },
   async schemas() {
     const issues = checkSchemas(generateAll(await loadModel(ROOT)))
