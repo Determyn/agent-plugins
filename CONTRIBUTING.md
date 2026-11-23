@@ -20,6 +20,8 @@ npm run typecheck
 npm test
 ```
 
+On pull requests, CI also scans your commit messages for anything that must not be public, such as internal hostnames or email addresses. `Co-authored-by` and `Signed-off-by` lines are skipped when they sit in the message's closing trailer block, so a DCO sign-off with your own address is fine.
+
 CI also runs each host's own validator and installs the packages into throwaway homes (`npm run validate:hosts`, `npm run smoke`).
 
 ## Releases

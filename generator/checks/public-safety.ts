@@ -73,18 +73,27 @@ export function scanRepo(root: string, opts: ScanOptions): Finding[] {
   return findings
 }
 
-// Commit messages in a range; the Co-Authored-By trailer is skipped (Anthropic's noreply address).
+const SKIPPED_TRAILERS = /^(co-authored-by|signed-off-by):/i
+const TRAILER = /^[A-Za-z][A-Za-z0-9-]*: \S/
+
+// Blanks Co-authored-by and Signed-off-by lines, but only in the message's closing trailer block:
+// their addresses are contributors' own. The same line anywhere else is scanned.
+export function withoutTrailers(message: string): string {
+  const lines = message.replace(/\s+$/, "").split("\n")
+  let start = lines.length
+  while (start > 0 && TRAILER.test(lines[start - 1])) start--
+  if (start === lines.length || start === 0 || lines[start - 1].trim() !== "") return lines.join("\n")
+  return lines.map((l, i) => (i >= start && SKIPPED_TRAILERS.test(l) ? "" : l)).join("\n")
+}
+
+// Commit messages in a range, without the contributor trailers.
 export function scanHistory(root: string, range: string, opts: ScanOptions): Finding[] {
   const out = git(root, ["log", "--format=%H%x00%B%x1e", range])
   const findings: Finding[] = []
   for (const record of out.split("\x1e")) {
     const [sha, message] = record.replace(/^\n/, "").split("\0")
     if (!sha || message === undefined) continue
-    const kept = message
-      .split("\n")
-      .map((l) => (/^co-authored-by:/i.test(l.trim()) ? "" : l))
-      .join("\n")
-    findings.push(...scanText(`commit ${sha.slice(0, 7)}`, kept, opts))
+    findings.push(...scanText(`commit ${sha.slice(0, 7)}`, withoutTrailers(message), opts))
   }
   return findings
 }

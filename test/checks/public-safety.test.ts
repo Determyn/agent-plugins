@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { expect, test } from "vitest"
-import { denylistProblem, scanHistory, scanRepo, scanText } from "../../generator/checks/public-safety.ts"
+import { denylistProblem, scanHistory, scanRepo, scanText, withoutTrailers } from "../../generator/checks/public-safety.ts"
 
 const ALLOWED = { emails: ["support@determyn.com", "security@determyn.com"] }
 const rules = (text: string) => scanText("x.md", text, ALLOWED).map((f) => f.rule)
@@ -77,4 +77,24 @@ test("--denylist must be outside the repo", () => {
   const { dir } = repo({ "a.md": "a\n" })
   expect(denylistProblem(dir, join(dir, "deny.txt"))).toMatch(/outside/)
   expect(denylistProblem(dir, join(tmpdir(), "deny.txt"))).toBeNull()
+})
+
+test("skips Signed-off-by and Co-authored-by only in the closing trailer block", () => {
+  const { dir, git } = repo({ "a.md": "a\n" })
+  const outside = "dev@" + "outside-contributor.org"
+  writeFileSync(join(dir, "b.md"), "b\n")
+  git("add", "b.md")
+  git("commit", "-q", "-m", `docs: fix a typo\n\nSigned-off-by: Dev <${outside}>\nCo-authored-by: Pal <${outside}>`)
+  expect(scanHistory(dir, "HEAD~1..HEAD", ALLOWED)).toEqual([])
+  writeFileSync(join(dir, "c.md"), "c\n")
+  git("add", "c.md")
+  git("commit", "-q", "-m", `docs: another\n\nSigned-off-by: Dev <${outside}> wrote this mid-message\n\nThe end.`)
+  expect(scanHistory(dir, "HEAD~1..HEAD", ALLOWED).map((f) => f.rule)).toEqual(["email"])
+})
+
+test("a trailer block needs a blank line before it", () => {
+  const signoff = "Signed-off-by: Dev <dev@" + "outside-contributor.org>"
+  expect(withoutTrailers(signoff)).toBe(signoff)
+  expect(withoutTrailers(`fix: x\n${signoff}`)).toContain("dev@")
+  expect(withoutTrailers(`fix: x\n\n${signoff}\n`)).not.toContain("dev@")
 })
