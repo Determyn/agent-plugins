@@ -23,6 +23,7 @@ export default defineConfig({
       "Prep me for my next meeting",
       "Log my last call and set a follow-up",
     ],
+    onboardingSkill: "onboarding",
   },
   suggestedPrompts: [
     "Give me my morning brief",
@@ -59,6 +60,15 @@ export default defineConfig({
     claudeCategory: "sales",
   },
   skills: [
+    {
+      name: "onboarding",
+      displayName: "Set up Determyn",
+      shortDescription: "Set up Determyn for you",
+      explicitOnly: true,
+      writes: "none",
+      references: ["rules", "stages"],
+      geminiCommand: true,
+    },
     {
       name: "daily-brief",
       displayName: "Daily brief",

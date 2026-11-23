@@ -29,6 +29,7 @@
   "skills": [
     "./skills/determyn-daily-brief/SKILL.md",
     "./skills/determyn-log-activity/SKILL.md",
-    "./skills/determyn-meeting-prep/SKILL.md"
+    "./skills/determyn-meeting-prep/SKILL.md",
+    "./skills/determyn-onboarding/SKILL.md"
   ]
 }

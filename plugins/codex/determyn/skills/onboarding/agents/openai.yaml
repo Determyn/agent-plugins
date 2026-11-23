@@ -1,0 +1,5 @@
+interface:
+  display_name: "Set up Determyn"
+  short_description: "Set up Determyn for you"
+policy:
+  allow_implicit_invocation: false

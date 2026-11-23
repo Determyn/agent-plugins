@@ -16,6 +16,7 @@ agy plugin install https://github.com/Determyn/agent-plugins/tree/main/plugins/a
 
 | Skill | What it does |
 | --- | --- |
+| `onboarding` | Set up Determyn for you |
 | `daily-brief` | Your morning brief from Determyn |
 | `meeting-prep` | Prep for a meeting with Determyn context |
 | `log-activity` | Log a call and its follow-ups, confirmed first |

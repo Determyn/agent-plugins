@@ -1,0 +1,2 @@
+description = "Set up Determyn for you"
+prompt = "Use the determyn-onboarding skill for this request. {{args}}"

@@ -44,7 +44,8 @@
         "brandColor": "#4B177E",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
-      }
+      },
+      "onboardingSkill": "./skills/onboarding/SKILL.md"
     }
   }
 }
