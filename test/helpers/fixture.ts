@@ -5,7 +5,7 @@ import type { PluginConfig, SkillConfig } from "../../generator/config-types.ts"
 import { loadSourceData, type ProfileTool, type SourceData } from "../../generator/data.ts"
 import type { FileMap } from "../../generator/files.ts"
 import { generateAll } from "../../generator/generate.ts"
-import { buildModel, loadModelInput, type ModelInput, type SourceSkill } from "../../generator/model.ts"
+import { buildModel, loadModelInput, readSourceText, type ModelInput, type SourceSkill } from "../../generator/model.ts"
 import { parseSkillFile } from "../../generator/skills/frontmatter.ts"
 
 // Fixture skills are TS strings, never committed SKILL.md files: npx skills would offer a stray one.
@@ -93,8 +93,8 @@ const readDir = (dir: string, binary = false) => {
     return out
   }
   for (const name of names.sort()) {
-    const bytes = readFileSync(join(dir, name))
-    out.set(binary ? name : name.replace(/\.md$/, ""), binary ? new Uint8Array(bytes) : bytes.toString("utf8"))
+    const path = join(dir, name)
+    out.set(binary ? name : name.replace(/\.md$/, ""), binary ? new Uint8Array(readFileSync(path)) : readSourceText(path))
   }
   return out
 }
@@ -125,7 +125,7 @@ export function fixtureInput(overrides: Partial<ModelInput> = {}): ModelInput {
     partials: readDir("src/partials"),
     context: readDir("src/context"),
     assets: readDir("src/assets", true),
-    license: readFileSync("LICENSE", "utf8"),
+    license: readSourceText("LICENSE"),
     ...overrides,
   }
 }

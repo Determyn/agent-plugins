@@ -69,7 +69,7 @@ export function buildModel(input: ModelInput, opts: { devMcpUrl?: string } = {})
 }
 
 // Source text is read as LF without a BOM, whatever the checkout did.
-const text = (path: string) => readFileSync(path, "utf8").replace(/^﻿/, "").replace(/\r\n?/g, "\n")
+export const readSourceText = (path: string) => readFileSync(path, "utf8").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n")
 const list = (dir: string) => {
   try {
     return readdirSync(dir).sort()
@@ -83,7 +83,7 @@ function filesUnder(dir: string, prefix = ""): Map<string, string> {
   for (const name of list(join(dir, prefix))) {
     const rel = prefix ? `${prefix}/${name}` : name
     if (statSync(join(dir, rel)).isDirectory()) for (const [k, v] of filesUnder(dir, rel)) out.set(k, v)
-    else if (rel !== "SKILL.md") out.set(rel, text(join(dir, rel)))
+    else if (rel !== "SKILL.md") out.set(rel, readSourceText(join(dir, rel)))
   }
   return out
 }
@@ -95,12 +95,12 @@ export async function loadModelInput(root: string): Promise<ModelInput> {
     .filter((name) => statSync(join(skillsDir, name)).isDirectory())
     .map((name) => {
       const path = `src/skills/${name}/SKILL.md`
-      const { frontmatter, body } = parseSkillFile(text(join(root, path)), path, { source: true })
+      const { frontmatter, body } = parseSkillFile(readSourceText(join(root, path)), path, { source: true })
       const skillConfig = config.skills.find((s) => s.name === name)!
       return { name, frontmatter, body, files: filesUnder(join(skillsDir, name)), config: skillConfig }
     })
   const markdown = (dir: string) =>
-    new Map(list(join(root, dir)).filter((n) => n.endsWith(".md")).map((n) => [n.slice(0, -3), text(join(root, dir, n))]))
+    new Map(list(join(root, dir)).filter((n) => n.endsWith(".md")).map((n) => [n.slice(0, -3), readSourceText(join(root, dir, n))]))
   return {
     config,
     data: loadSourceData(join(root, "data")),
@@ -108,7 +108,7 @@ export async function loadModelInput(root: string): Promise<ModelInput> {
     partials: markdown("src/partials"),
     context: markdown("src/context"),
     assets: new Map(list(join(root, "src/assets")).map((n) => [n, new Uint8Array(readFileSync(join(root, "src/assets", n)))])),
-    license: text(join(root, "LICENSE")),
+    license: readSourceText(join(root, "LICENSE")),
   }
 }
 
@@ -127,5 +127,7 @@ export function templateVars(model: Model): Record<string, string> {
     displayName: model.config.displayName,
     version: model.version,
     repoUrl: `https://github.com/${owner}/${name}`,
+    supportUrl: model.config.links.support,
+    securityEmail: model.config.links.securityEmail,
   }
 }
