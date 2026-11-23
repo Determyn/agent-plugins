@@ -126,6 +126,7 @@ export function fixtureInput(overrides: Partial<ModelInput> = {}): ModelInput {
     context: readDir("src/context"),
     assets: readDir("src/assets", true),
     license: readSourceText("LICENSE"),
+    changelog: readSourceText("CHANGELOG.md"),
     ...overrides,
   }
 }

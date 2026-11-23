@@ -20,6 +20,7 @@ export interface ModelInput {
   context: Map<string, string>
   assets: Map<string, Uint8Array>
   license: string
+  changelog: string // CHANGELOG.md, copied into packages that need one
 }
 export interface Model extends ModelInput {
   mcpUrl: string
@@ -109,6 +110,7 @@ export async function loadModelInput(root: string): Promise<ModelInput> {
     context: markdown("src/context"),
     assets: new Map(list(join(root, "src/assets")).map((n) => [n, new Uint8Array(readFileSync(join(root, "src/assets", n)))])),
     license: readSourceText(join(root, "LICENSE")),
+    changelog: readSourceText(join(root, "CHANGELOG.md")),
   }
 }
 

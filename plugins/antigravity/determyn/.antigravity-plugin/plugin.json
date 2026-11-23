@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "determyn",
+  "displayName": "Determyn",
+  "description": "Your Determyn CRM in your agent: morning brief, meeting prep and call logging. Every write waits for your yes; email is drafted, never sent.",
+  "version": "0.1.0",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Give me my morning brief",
+    "Prep me for my next meeting",
+    "Log my last call and set a follow-up"
+  ],
+  "author": {
+    "name": "Determyn",
+    "email": "support@determyn.com",
+    "url": "https://determyn.com"
+  },
+  "homepage": "https://determyn.com",
+  "repository": "https://github.com/Determyn/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "crm",
+    "sales",
+    "pipeline",
+    "revops",
+    "meeting-prep",
+    "determyn"
+  ]
+}

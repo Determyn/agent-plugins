@@ -1,14 +1,16 @@
 import type { FileMap } from "./files.ts"
+import { generateAntigravity } from "./hosts/antigravity.ts"
 import { generateClaude } from "./hosts/claude.ts"
 import { generateCodex } from "./hosts/codex.ts"
 import { generateCopilot } from "./hosts/copilot.ts"
 import { generateCursor } from "./hosts/cursor.ts"
+import { generateGeminiAgent } from "./hosts/gemini-agent.ts"
 import { generateRootSkills } from "./hosts/skills-root.ts"
 import type { Model } from "./model.ts"
 
 export type HostGenerator = (model: Model) => FileMap
 
-export const HOSTS: HostGenerator[] = [generateRootSkills, generateClaude, generateCodex, generateCursor, generateCopilot]
+export const HOSTS: HostGenerator[] = [generateRootSkills, generateClaude, generateCodex, generateCursor, generateCopilot, generateAntigravity, generateGeminiAgent]
 
 export function generateAll(model: Model, hosts: HostGenerator[] = HOSTS): FileMap {
   const out: FileMap = new Map()
