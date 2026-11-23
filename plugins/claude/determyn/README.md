@@ -31,6 +31,7 @@ To add only the connector: [add Determyn as a custom connector](https://claude.a
 
 | Skill | What it does |
 | --- | --- |
+| `determyn` | Connection, routing and the write rules |
 | `onboarding` | Set up Determyn for you |
 | `daily-brief` | Your morning brief from Determyn |
 | `meeting-prep` | Prep for a meeting with Determyn context |

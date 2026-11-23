@@ -29,6 +29,7 @@ Powers → Add Custom Power → Import power from a repository URL → `https://
 
 | Skill | What it does |
 | --- | --- |
+| `determyn` | Connection, routing and the write rules |
 | `onboarding` | Set up Determyn for you |
 | `daily-brief` | Your morning brief from Determyn |
 | `meeting-prep` | Prep for a meeting with Determyn context |

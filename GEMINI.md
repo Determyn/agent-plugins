@@ -2,6 +2,7 @@
 
 Determyn is the user's CRM: accounts, contacts, leads, deals, tasks, activities, meetings and email threads. The `determyn` MCP server gives you its tools, and these skills do the daily work:
 
+- `determyn`: Connection, routing and the write rules
 - `determyn-onboarding`: Set up Determyn for you
 - `determyn-daily-brief`: Your morning brief from Determyn
 - `determyn-meeting-prep`: Prep for a meeting with Determyn context

@@ -8,6 +8,7 @@ Determyn's plugin puts your Determyn CRM inside the AI agent you already use: Cl
 
 | Skill | What it does | Changes data? |
 | --- | --- | --- |
+| `determyn` | Connection, routing and the write rules | no |
 | `onboarding` | Set up Determyn for you | no |
 | `daily-brief` | Your morning brief from Determyn | no |
 | `meeting-prep` | Prep for a meeting with Determyn context | no |

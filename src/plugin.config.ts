@@ -61,6 +61,15 @@ export default defineConfig({
   },
   skills: [
     {
+      name: "determyn",
+      displayName: "Determyn",
+      shortDescription: "Connection, routing and the write rules",
+      explicitOnly: false,
+      writes: "none",
+      references: ["rules", "tools", "data-model", "stages", "today-rules"],
+      geminiCommand: false,
+    },
+    {
       name: "onboarding",
       displayName: "Set up Determyn",
       shortDescription: "Set up Determyn for you",
