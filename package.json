@@ -1,0 +1,34 @@
+{
+  "name": "determyn-agent-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generator and packages for Determyn's plugin for AI agents.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "generate": "node --disable-warning=ExperimentalWarning generator/cli.ts generate",
+    "generate:dev": "node --disable-warning=ExperimentalWarning generator/cli.ts generate --dev",
+    "lint": "node --disable-warning=ExperimentalWarning generator/cli.ts lint",
+    "check:schemas": "node --disable-warning=ExperimentalWarning generator/cli.ts schemas",
+    "check:public": "node --disable-warning=ExperimentalWarning generator/cli.ts public",
+    "check:version": "node --disable-warning=ExperimentalWarning generator/cli.ts version",
+    "check": "npm run generate -- --check && npm run lint && npm run check:schemas && npm run check:public",
+    "sync:data": "node --disable-warning=ExperimentalWarning scripts/sync-source-data.ts",
+    "validate:hosts": "node --disable-warning=ExperimentalWarning scripts/validate-hosts.ts",
+    "smoke": "node --disable-warning=ExperimentalWarning scripts/smoke/run.ts",
+    "pack": "node --disable-warning=ExperimentalWarning generator/cli.ts pack",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1"
+  }
+}
