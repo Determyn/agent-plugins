@@ -10,7 +10,7 @@ export interface Drift {
 // Everything under these dirs, and these files, belongs to the generator.
 export const OWNED: { dirs: string[]; files: string[] } = {
   dirs: ["plugins/", "skills/", "commands/"],
-  files: [".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json", ".github/plugin/marketplace.json", "GEMINI.md", "gemini-extension.json", "server.json"],
+  files: [".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", ".cursor-plugin/marketplace.json", ".github/plugin/marketplace.json", "GEMINI.md", "gemini-extension.json", "server.json", "README.md", "AGENTS.md"],
 }
 
 export function json(value: unknown): string {

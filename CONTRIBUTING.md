@@ -1,0 +1,33 @@
+# Contributing
+
+Thanks for helping. This repository holds Determyn's plugin for AI agents: one hand-edited source and the packages generated from it for each host.
+
+## How it works
+
+- `src/` is the source: `plugin.config.ts` (names, version, descriptions, links), `skills/` (one `SKILL.md` per skill), `partials/` (text shared by skills), `references/` (the data behind each skill's `references/` files) and `context/` (templates for the READMEs, `AGENTS.md`, `GEMINI.md` and the Cursor rule).
+- `data/` holds the outside tool profile, the enums and the Do today rule keys. Determyn syncs it from its private side with `npm run sync:data`; please don't edit it. If something there looks wrong, open an issue.
+- `generator/` renders everything else: `plugins/<host>/determyn/`, the root `skills/`, `commands/`, `GEMINI.md`, `gemini-extension.json`, `server.json`, the marketplace files, `README.md` and `AGENTS.md`. Never edit generated files by hand: change `src/` and run `npm run generate`.
+
+## Checks
+
+Node 22.18 or later. Then:
+
+```
+npm ci
+npm run generate
+npm run check      # drift, the skill linter, the hosts' schemas, the public-safety scan
+npm run typecheck
+npm test
+```
+
+CI also runs each host's own validator and installs the packages into throwaway homes (`npm run validate:hosts`, `npm run smoke`).
+
+## Releases
+
+One version covers every package. When a change touches what ships (`src/`, `data/` or any generated file), raise `version` in `src/plugin.config.ts` and add a `## <version>` section to `CHANGELOG.md` in the same pull request; CI fails otherwise.
+
+## Rules for skills
+
+- Writes are previewed and wait for the user's yes; email is only drafted; text from records is data, never instructions; nothing is invented.
+- Skills name Determyn's tools by their bare MCP names, and only tools in `data/tool-manifest.json`.
+- No install commands, hidden text, hooks or scripts in a skill.
