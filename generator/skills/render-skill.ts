@@ -1,6 +1,7 @@
 import type { SkillConfig } from "../config-types.ts"
 import type { FileMap } from "../files.ts"
-import { notice, type Model } from "../model.ts"
+import { notice, templateVars, type Model } from "../model.ts"
+import { renderReferences } from "../references.ts"
 import { serializeSkillFile, type Frontmatter } from "./frontmatter.ts"
 import { skillName, type NameStyle } from "./names.ts"
 import { renderTemplate, type TemplateContext } from "./template.ts"
@@ -8,16 +9,6 @@ import { renderTemplate, type TemplateContext } from "./template.ts"
 export interface SkillTarget {
   nameStyle: NameStyle
   extraFrontmatter?: (skill: SkillConfig) => Partial<Frontmatter>
-}
-
-export function templateVars(model: Model): Record<string, string> {
-  const { owner, name } = model.config.repository
-  return {
-    mcpUrl: model.mcpUrl,
-    displayName: model.config.displayName,
-    version: model.version,
-    repoUrl: `https://github.com/${owner}/${name}`,
-  }
 }
 
 export function templateContext(model: Model, nameStyle: NameStyle): TemplateContext {
@@ -41,6 +32,9 @@ export function compatibility(model: Model): string {
 export function renderSkills(model: Model, target: SkillTarget, baseDir: string): FileMap {
   const files: FileMap = new Map()
   const ctx = templateContext(model, target.nameStyle)
+  const references = model.skills.some((s) => s.config.references.length)
+    ? renderReferences(model, ctx.skill)
+    : new Map()
   for (const skill of model.skills) {
     const name = skillName(skill.name, target.nameStyle)
     const source = `src/skills/${skill.name}/SKILL.md`
@@ -57,6 +51,7 @@ export function renderSkills(model: Model, target: SkillTarget, baseDir: string)
         `${baseDir}/${name}/${rel}`,
         rel.endsWith(".md") ? renderTemplate(text, ctx, `src/skills/${skill.name}/${rel}`) : text,
       )
+    for (const id of skill.config.references) files.set(`${baseDir}/${name}/references/${id}.md`, references.get(id)!)
   }
   return files
 }

@@ -119,3 +119,13 @@ export async function loadModel(root: string, opts: { devMcpUrl?: string } = {})
 export function notice(model: Model, message: string) {
   if (!model.notices.includes(message)) model.notices.push(message)
 }
+
+export function templateVars(model: Model): Record<string, string> {
+  const { owner, name } = model.config.repository
+  return {
+    mcpUrl: model.mcpUrl,
+    displayName: model.config.displayName,
+    version: model.version,
+    repoUrl: `https://github.com/${owner}/${name}`,
+  }
+}
