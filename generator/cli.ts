@@ -7,6 +7,7 @@ import { checkSchemas } from "./checks/schemas.ts"
 import { checkVersion } from "./checks/version.ts"
 import { loadConfig } from "./config.ts"
 import { checkFiles, writeFiles } from "./files.ts"
+import { pack } from "./pack.ts"
 import { formatIssue } from "./issues.ts"
 import { generateAll } from "./generate.ts"
 import { devUrlProblem, loadModel } from "./model.ts"
@@ -90,6 +91,10 @@ const commands: Record<string, Command> = {
     const problems = checkVersion(ROOT, values.base)
     for (const p of problems) console.log(p)
     return problems.length ? 1 : 0
+  },
+  async pack() {
+    for (const path of pack(ROOT, join(ROOT, "dist"))) console.log(`packed ${path}`)
+    return 0
   },
   async schemas() {
     const issues = checkSchemas(generateAll(await loadModel(ROOT)))

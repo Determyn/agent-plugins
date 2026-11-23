@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    container: node:22-bookworm@sha256:e13726ca604184d7a91fcacab1fc09eefd642dc28e79ac34e85540dd93b78cfb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag is the configured version
+        run: |
+          version="$(node -p "require('./plugins/claude/determyn/.claude-plugin/plugin.json').version")"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME doesn't match version $version in src/plugin.config.ts"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npm run pack
+      - name: Release notes from the version's CHANGELOG section
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v h="## $version" '$0 == h {on = 1; next} on && /^## / {exit} on {print}' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then echo "::error::CHANGELOG.md has no ## $version section"; exit 1; fi
+      # The node image has no gh; Debian's package is enough for release create.
+      - run: apt-get update && apt-get install -y --no-install-recommends gh
+      - name: Publish the release (never commits)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file release-notes.md

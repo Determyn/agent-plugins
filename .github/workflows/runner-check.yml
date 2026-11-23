@@ -1,0 +1,13 @@
+name: Runner check
+
+# Run once after the first push: if this never starts, GitHub-hosted runners are blocked for the
+# repository and CI moves to the self-hosted runners (set the RUNNER_LABEL variable).
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "GitHub-hosted runners start for this repository."
