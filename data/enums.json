@@ -1,0 +1,242 @@
+{
+  "$comment": "Synced from Determyn's private side by npm run sync:data. Don't edit by hand.",
+  "source": {
+    "commit": "e1a3a1e0d3646a8a45a905fd96dc8956fb537109"
+  },
+  "enums": {
+    "activityType": [
+      "CALL",
+      "EMAIL",
+      "MEETING",
+      "TASK",
+      "LINKEDIN"
+    ],
+    "activityStatus": [
+      "NOT_STARTED",
+      "IN_PROGRESS",
+      "COMPLETED"
+    ],
+    "activityPriority": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "activityDirection": [
+      "INBOUND",
+      "OUTBOUND"
+    ],
+    "taskType": [
+      "CALL",
+      "EMAIL",
+      "LINKEDIN",
+      "FOLLOW_UP",
+      "TODO"
+    ],
+    "taskStatus": [
+      "SUGGESTED",
+      "OPEN",
+      "IN_PROGRESS",
+      "COMPLETED",
+      "CANCELLED"
+    ],
+    "taskPriority": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "taskBucket": [
+      "OVERDUE",
+      "TODAY",
+      "WEEK",
+      "UPCOMING",
+      "UNSCHEDULED"
+    ],
+    "rating": [
+      "HOT",
+      "WARM",
+      "COLD"
+    ],
+    "accountType": [
+      "PRIVATE",
+      "PUBLIC"
+    ],
+    "contactStatus": [
+      "PURSUING",
+      "NOT_PURSUING",
+      "CUSTOMER"
+    ],
+    "contactActivityLevel": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "leadStatus": [
+      "NEW",
+      "CONTACTED",
+      "QUALIFIED",
+      "UNQUALIFIED"
+    ],
+    "lifecycleStage": [
+      "SUBSCRIBER",
+      "LEAD",
+      "MARKETING_QUALIFIED",
+      "SALES_QUALIFIED",
+      "OPPORTUNITY",
+      "CUSTOMER",
+      "EVANGELIST",
+      "OTHER"
+    ],
+    "stage": [
+      "PROSPECTING",
+      "QUALIFICATION",
+      "NEEDS_ANALYSIS",
+      "VALUE_PROPOSITION",
+      "IDENTIFY_DECISION_MAKERS",
+      "PERCEPTION_ANALYSIS",
+      "PROPOSAL_PRICE_QUOTE",
+      "NEGOTIATION_REVIEW",
+      "CLOSED_WON",
+      "CLOSED_LOST"
+    ],
+    "opportunityType": [
+      "PRIVATE",
+      "PUBLIC"
+    ],
+    "forecastCategory": [
+      "PIPELINE",
+      "BEST_CASE",
+      "COMMIT",
+      "CLOSED",
+      "OMITTED"
+    ],
+    "contactRole": [
+      "ECONOMIC_BUYER",
+      "DECISION_MAKER",
+      "CHAMPION",
+      "EVALUATOR",
+      "TECHNICAL_BUYER",
+      "END_USER",
+      "PROCUREMENT",
+      "INFLUENCER",
+      "OTHER"
+    ],
+    "connectionType": [
+      "EMAIL",
+      "CALENDAR",
+      "VIDEO_CONFERENCING",
+      "CALL_RECORDING",
+      "TRANSCRIPTION"
+    ],
+    "metricKey": [
+      "closed_won_amount",
+      "closed_won_count",
+      "closed_lost_amount",
+      "closed_lost_count",
+      "closed_deals_count",
+      "open_pipeline_amount",
+      "open_pipeline_count",
+      "commit_amount",
+      "best_case_amount",
+      "pipeline_created_amount",
+      "deals_created_count",
+      "win_rate",
+      "avg_deal_size",
+      "sales_cycle_days",
+      "new_leads_count",
+      "qualified_leads_count",
+      "lead_conversion_rate",
+      "speed_to_lead_hours",
+      "meetings_held_count",
+      "meetings_booked_count",
+      "activities_count",
+      "active_users_count",
+      "accounts_owned_count",
+      "accounts_quiet_count",
+      "coverage",
+      "slipped_amount",
+      "forecast_accuracy",
+      "stage_conversion_rate",
+      "time_in_stage_days",
+      "reps_covered_count",
+      "deals_at_risk_count",
+      "deals_at_risk_amount",
+      "new_customers_count"
+    ],
+    "metricDimension": [
+      "OWNER",
+      "MANAGER",
+      "STAGE",
+      "FORECAST_CATEGORY",
+      "LEAD_STATUS",
+      "LIFECYCLE_STAGE",
+      "ACTIVITY_TYPE",
+      "BUSINESS_TYPE",
+      "SOURCE",
+      "CAMPAIGN",
+      "OUTCOME",
+      "TEAM",
+      "LOSS_REASON",
+      "AMOUNT_BAND"
+    ],
+    "metricFilterOp": [
+      "IN",
+      "NOT_IN"
+    ],
+    "scope": [
+      "ME",
+      "MY_TEAM",
+      "EVERYONE",
+      "PERSON",
+      "TEAM"
+    ],
+    "windowPreset": [
+      "TODAY",
+      "THIS_WEEK",
+      "LAST_WEEK",
+      "SINCE_LAST_LOCK",
+      "LAST_7_DAYS",
+      "LAST_30_DAYS",
+      "LAST_90_DAYS",
+      "THIS_MONTH",
+      "LAST_MONTH",
+      "THIS_QUARTER",
+      "QUARTER_TO_DATE",
+      "LAST_QUARTER",
+      "NEXT_QUARTER",
+      "THIS_YEAR",
+      "LAST_YEAR",
+      "LAST_12_WEEKS",
+      "LAST_13_WEEKS",
+      "LAST_4_QUARTERS",
+      "CUSTOM"
+    ],
+    "compareTo": [
+      "PREVIOUS_PERIOD",
+      "SAME_PERIOD_LAST_YEAR"
+    ],
+    "interval": [
+      "WEEK",
+      "MONTH",
+      "QUARTER"
+    ],
+    "workItemKind": [
+      "TASK",
+      "REPLY",
+      "DEAL",
+      "LEAD",
+      "MEETING",
+      "ACCOUNT",
+      "TEAM"
+    ],
+    "dealList": [
+      "TOP",
+      "ATTENTION",
+      "HYGIENE"
+    ],
+    "forecastPeriod": [
+      "THIS_MONTH",
+      "THIS_QUARTER",
+      "NEXT_QUARTER"
+    ]
+  }
+}
