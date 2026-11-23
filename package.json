@@ -16,6 +16,7 @@
     "check:public": "node --disable-warning=ExperimentalWarning generator/cli.ts public",
     "check:version": "node --disable-warning=ExperimentalWarning generator/cli.ts version",
     "check": "npm run generate -- --check && npm run lint && npm run check:schemas && npm run check:public",
+    "refresh-schemas": "node --disable-warning=ExperimentalWarning scripts/refresh-schemas.ts",
     "sync:data": "node --disable-warning=ExperimentalWarning scripts/sync-source-data.ts",
     "validate:hosts": "node --disable-warning=ExperimentalWarning scripts/validate-hosts.ts",
     "smoke": "node --disable-warning=ExperimentalWarning scripts/smoke/run.ts",

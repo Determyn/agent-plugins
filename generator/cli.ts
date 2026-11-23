@@ -1,7 +1,9 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { parseArgs } from "node:util"
+import { checkSchemas } from "./checks/schemas.ts"
 import { checkFiles, writeFiles } from "./files.ts"
+import { formatIssue } from "./issues.ts"
 import { generateAll } from "./generate.ts"
 import { devUrlProblem, loadModel } from "./model.ts"
 
@@ -52,6 +54,11 @@ const commands: Record<string, Command> = {
     const { written, deleted } = writeFiles(ROOT, files)
     console.log(`generated ${files.size} files: ${written} written, ${deleted} deleted`)
     return 0
+  },
+  async schemas() {
+    const issues = checkSchemas(generateAll(await loadModel(ROOT)))
+    for (const issue of issues) console.log(formatIssue(issue))
+    return issues.length ? 1 : 0
   },
 }
 
