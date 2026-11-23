@@ -5,12 +5,14 @@ import { generateCodex } from "./hosts/codex.ts"
 import { generateCopilot } from "./hosts/copilot.ts"
 import { generateCursor } from "./hosts/cursor.ts"
 import { generateGeminiAgent } from "./hosts/gemini-agent.ts"
+import { generateGeminiCli } from "./hosts/gemini-cli.ts"
+import { generateServerJson } from "./hosts/server-json.ts"
 import { generateRootSkills } from "./hosts/skills-root.ts"
 import type { Model } from "./model.ts"
 
 export type HostGenerator = (model: Model) => FileMap
 
-export const HOSTS: HostGenerator[] = [generateRootSkills, generateClaude, generateCodex, generateCursor, generateCopilot, generateAntigravity, generateGeminiAgent]
+export const HOSTS: HostGenerator[] = [generateRootSkills, generateClaude, generateCodex, generateCursor, generateCopilot, generateAntigravity, generateGeminiAgent, generateGeminiCli, generateServerJson]
 
 export function generateAll(model: Model, hosts: HostGenerator[] = HOSTS): FileMap {
   const out: FileMap = new Map()
