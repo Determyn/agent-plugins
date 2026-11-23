@@ -1,0 +1,22 @@
+{
+  "claude": { "npm": "@anthropic-ai/claude-code@2.1.330" },
+  "codex": { "npm": "@openai/codex@0.171.0" },
+  "copilot": { "npm": "@github/copilot@1.0.114" },
+  "gemini": { "npm": "@google/gemini-cli@0.70.0" },
+  "skills": { "npm": "skills@1.9.0" },
+  "agy": {
+    "version": "1.5.15",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.15-5514532022517760/linux-x64/cli_linux_x64.tar.gz",
+    "sha512": "af3f0be58b8475940d79f9abea19e762ecc3d265ea9f56cff8dd805e27ba299b44a305a79504a7ffe6ebdfa29a294c56edc4caed1875990bfaf2fef1508ec8b0"
+  },
+  "mcpPublisher": {
+    "version": "v1.8.16",
+    "url": "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.16/mcp-publisher_linux_amd64.tar.gz",
+    "sha256": "6e2f799550cf843c6fd3350498d56cc49be3dc0af1e6237eb0e6435c7a9d5c05"
+  },
+  "skillsRef": {
+    "git": "https://github.com/agentskills/agentskills",
+    "commit": "f130f348f502d9804278a617f86929846896d2e9",
+    "subdirectory": "skills-ref"
+  }
+}
