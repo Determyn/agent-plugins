@@ -10,7 +10,7 @@ Thanks for helping. This repository holds Determyn's plugin for AI agents: one h
 
 ## Checks
 
-Node 22.18 or later. Then:
+Node 24 or later. Then:
 
 ```
 npm ci
