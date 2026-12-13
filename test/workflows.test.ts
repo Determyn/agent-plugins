@@ -28,3 +28,11 @@ test("a release refuses a tag off main and installs gh by checksum", () => {
   expect(release).toContain("sha256sum --check")
   expect(release).not.toContain("apt-get install")
 })
+
+test("every container job marks the workspace safe for git right after checkout", () => {
+  for (const [file, text] of workflows) {
+    const checkouts = text.split("uses: actions/checkout@").length - 1
+    const safe = text.split('git config --global --add safe.directory "$GITHUB_WORKSPACE"').length - 1
+    expect(safe, file).toBe(checkouts)
+  }
+})

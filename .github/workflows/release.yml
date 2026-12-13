@@ -20,6 +20,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # The container user differs from the checkout's owner, so git refuses the repository without this.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: The tagged commit is on main
         run: |
           git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
