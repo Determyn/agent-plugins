@@ -36,3 +36,11 @@ test("every container job marks the workspace safe for git right after checkout"
     expect(safe, file).toBe(checkouts)
   }
 })
+
+test("a release made in GitHub's UI gets the packages and the CHANGELOG notes", () => {
+  const release = readFileSync(".github/workflows/release.yml", "utf8")
+  expect(release).toContain('if gh release view "$GITHUB_REF_NAME"')
+  expect(release).toContain('gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber')
+  expect(release).toContain('gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md')
+  expect(release).toContain('gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file release-notes.md')
+})
