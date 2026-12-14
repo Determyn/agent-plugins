@@ -1,0 +1,36 @@
+{
+  "$comment": "Vendored host schemas, byte for byte as downloaded. npm run refresh-schemas re-downloads them; a changed hash means the host changed its schema.",
+  "fetched": "2026-11-23",
+  "files": {
+    "agent-plugins-1.0.0-plugin.json": {
+      "url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "sha256": "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883",
+      "draft": "2020-12"
+    },
+    "agent-plugins-1.0.0-mcp.json": {
+      "url": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "sha256": "6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb",
+      "draft": "2020-12"
+    },
+    "cursor-plugin.json": {
+      "url": "https://raw.githubusercontent.com/cursor/plugins/5229aad76c37451561c5b81a9b5072ae1c549a5b/schemas/plugin.schema.json",
+      "sha256": "31db124b1c7e43c22abb13ebf7e7c74556482e480fd492b80638d815c85b96b1",
+      "draft": "draft-07"
+    },
+    "cursor-marketplace.json": {
+      "url": "https://raw.githubusercontent.com/cursor/plugins/5229aad76c37451561c5b81a9b5072ae1c549a5b/schemas/marketplace.schema.json",
+      "sha256": "50c85058bf329588401fd2fc93180a574fa64abbb6c2606400febfb6f4d094e8",
+      "draft": "draft-07"
+    },
+    "antigravity-plugin-v1.json": {
+      "url": "https://antigravity.google/schemas/v1/plugin.json",
+      "sha256": "0eea5e483af6f03fa099f32b065d2924a323f1a616ed0323cfa0b7a74ff9543c",
+      "draft": "2020-12"
+    },
+    "mcp-server-2025-12-11.json": {
+      "url": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "sha256": "3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0",
+      "draft": "draft-07"
+    }
+  }
+}

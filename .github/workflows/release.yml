@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GH_VERSION: "2.105.0"
+  GH_SHA256: "79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    container: node:24-bookworm@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The container user differs from the checkout's owner, so git refuses the repository without this.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: The tagged commit is on main
+        run: |
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME points at a commit that isn't on main"
+            exit 1
+          fi
+      - name: The tag is the configured version
+        run: |
+          version="$(node -p "require('./plugins/claude/determyn/.claude-plugin/plugin.json').version")"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME doesn't match version $version in src/plugin.config.ts"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npm run pack
+      - name: Release notes from the version's CHANGELOG section
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v h="## $version" '$0 == h {on = 1; next} on && /^## / {exit} on {print}' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then echo "::error::CHANGELOG.md has no ## $version section"; exit 1; fi
+      - name: Install gh, pinned and checked
+        run: |
+          tarball="gh_${GH_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/${tarball}" -o "$RUNNER_TEMP/$tarball"
+          echo "${GH_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gh_${GH_VERSION}_linux_amd64/bin" >> "$GITHUB_PATH"
+      - name: Publish the release (never commits)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file release-notes.md

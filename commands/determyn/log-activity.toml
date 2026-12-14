@@ -1,0 +1,2 @@
+description = "Log a call and its follow-ups, confirmed first"
+prompt = "Use the determyn-log-activity skill for this request. {{args}}"

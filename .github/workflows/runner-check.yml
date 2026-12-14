@@ -1,0 +1,14 @@
+name: Runner check
+
+# Run once after the first push. If this never starts, GitHub-hosted runners are blocked for the
+# repository: fix the organization's Actions policy for hosted runners. Never give this public
+# repository a self-hosted runner.
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "GitHub-hosted runners start for this repository."

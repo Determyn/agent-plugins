@@ -1,0 +1,2 @@
+description = "Prep for a meeting with Determyn context"
+prompt = "Use the determyn-meeting-prep skill for this request. {{args}}"

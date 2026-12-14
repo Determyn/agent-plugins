@@ -1,0 +1,24 @@
+{
+  "$comment": "Synced from Determyn's private side by npm run sync:data. Don't edit by hand.",
+  "source": {
+    "commit": "0000000000000000000000000000000000000000"
+  },
+  "ruleKeys": [
+    "TASK_DUE",
+    "SUGGESTED_TASK",
+    "REPLY_OWED",
+    "AWAITING_REPLY",
+    "CLOSE_DATE_PASSED",
+    "NO_NEXT_STEP",
+    "STUCK_IN_STAGE",
+    "DEAL_IDLE",
+    "NEW_LEAD_UNTOUCHED",
+    "MEETING_NO_FOLLOW_UP",
+    "MEETING_PREP",
+    "ACCOUNT_QUIET",
+    "COMMIT_AT_RISK",
+    "FORECAST_NOT_UPDATED",
+    "UNASSIGNED_LEADS",
+    "ONE_ON_ONE_TODAY"
+  ]
+}

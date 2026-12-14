@@ -1,0 +1,486 @@
+{
+  "$comment": "Synced from Determyn's private side by npm run sync:data. Don't edit by hand.",
+  "source": {
+    "commit": "8d377d1529b771b00f289e8aad547a10c55a45ae"
+  },
+  "tools": [
+    {
+      "name": "get_account",
+      "title": "Get Account",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_contact",
+      "title": "Get Contact",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_contacts",
+      "title": "Search Contacts",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_opportunity",
+      "title": "Get Opportunity",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_opportunities",
+      "title": "Search Opportunities",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_opportunity_contact_roles",
+      "title": "Get Opportunity Contact Roles",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_opportunity_change_events",
+      "title": "Get Opportunity Change Events",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_activities",
+      "title": "Search Activities",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_call_details",
+      "title": "Get Call Details",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_activity",
+      "title": "Create Activity",
+      "requiredScope": "crm.write",
+      "scopesNeeded": [
+        "crm.write"
+      ],
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_tasks",
+      "title": "Search Tasks",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_task_queue",
+      "title": "Get Task Queue",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_task",
+      "title": "Create Task",
+      "requiredScope": "crm.write",
+      "scopesNeeded": [
+        "crm.write"
+      ],
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_entity_summary",
+      "title": "Get Entity Summary",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_email_threads",
+      "title": "List Email Threads",
+      "requiredScope": "email.read",
+      "scopesNeeded": [
+        "email.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_email_thread",
+      "title": "Get Email Thread",
+      "requiredScope": "email.read",
+      "scopesNeeded": [
+        "email.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "suggest_email",
+      "title": "Suggest Outbound Email",
+      "requiredScope": "email.draft",
+      "scopesNeeded": [
+        "email.read",
+        "email.draft"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_current_user",
+      "title": "Get Current User",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_users",
+      "title": "List Users",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_teams",
+      "title": "List Teams",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_pipeline_health",
+      "title": "Get Pipeline Health",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "query_metric",
+      "title": "Query Metric",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_metric_definitions",
+      "title": "List Metric Definitions",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_custom_field_definitions",
+      "title": "Get Custom Field Definitions",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_audit_log",
+      "title": "List Audit Log",
+      "requiredScope": "admin.read",
+      "scopesNeeded": [
+        "admin.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_today_work_items",
+      "title": "Get Today Work Items",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_today_meetings",
+      "title": "Get Today Meetings",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_today_signals",
+      "title": "Get Today Signals",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_deals",
+      "title": "List Deals",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_forecast",
+      "title": "Get Forecast",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_records",
+      "title": "Find Records",
+      "requiredScope": "crm.read",
+      "scopesNeeded": [
+        "crm.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "complete_or_snooze_task",
+      "title": "Complete or Snooze Task",
+      "requiredScope": "crm.write",
+      "scopesNeeded": [
+        "crm.write"
+      ],
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_email_draft",
+      "title": "Create Email Draft",
+      "requiredScope": "email.draft",
+      "scopesNeeded": [
+        "email.read",
+        "email.draft"
+      ],
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_change_batches",
+      "title": "List Change Batches",
+      "requiredScope": "admin.read",
+      "scopesNeeded": [
+        "admin.read"
+      ],
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

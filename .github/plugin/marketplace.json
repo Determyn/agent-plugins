@@ -1,0 +1,19 @@
+{
+  "name": "determyn",
+  "owner": {
+    "name": "Determyn",
+    "email": "support@determyn.com"
+  },
+  "metadata": {
+    "description": "Determyn's plugin for AI agents (preview).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "determyn",
+      "source": "./plugins/copilot/determyn",
+      "description": "Work your Determyn CRM from your AI agent: a morning brief, meeting prep and logging calls with follow-ups. Reads run freely; every write is shown first and waits for your yes. Email is drafted, never sent.",
+      "version": "0.1.0"
+    }
+  ]
+}

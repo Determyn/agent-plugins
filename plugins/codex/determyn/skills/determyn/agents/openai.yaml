@@ -1,0 +1,3 @@
+interface:
+  display_name: "Determyn"
+  short_description: "Connection, routing and the write rules"

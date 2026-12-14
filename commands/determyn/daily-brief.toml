@@ -1,0 +1,2 @@
+description = "Your morning brief from Determyn"
+prompt = "Use the determyn-daily-brief skill for this request. {{args}}"
