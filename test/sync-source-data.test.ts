@@ -154,3 +154,26 @@ test("refuses a profile tool that isn't on the reviewed allowlist, and writes no
   expect(() => syncSourceData({ ...opts, out })).toThrow(/get_widgets isn't on the reviewed allowlist/)
   expect(readdirSync(out)).toEqual([])
 })
+
+test("syncs from service folders inside one repository", () => {
+  const root = repo({
+    "services/mcp/tool-manifest.json": manifest(FIVE),
+    "services/mcp/src/utils/enums.ts": ENUMS_TS,
+    "services/backend/src/main/java/x/RuleKey.java": RULE_KEY_JAVA,
+    "services/other/RuleKey.java": RULE_KEY_JAVA,
+  })
+  const mcpDir = join(root, "services/mcp")
+  const backendDir = join(root, "services/backend")
+  expect(findRuleKeyFile(backendDir, resolveSha(backendDir, "main"))).toBe("src/main/java/x/RuleKey.java")
+  const files = syncSourceData({
+    mcpDir,
+    backendDir,
+    mcpRef: "main",
+    backendRef: "main",
+    allowlist: ["get_account", "create_task", "get_contact"],
+    out: mkdtempSync(join(tmpdir(), "determyn-out-")),
+  })
+  expect(JSON.parse(files.get("tool-manifest.json")!).tools).toHaveLength(3)
+  expect(Object.keys(JSON.parse(files.get("enums.json")!).enums)).toEqual(["stage", "leadStatus"])
+  expect(JSON.parse(files.get("today-rule-keys.json")!).ruleKeys).toEqual(["TASK_DUE", "REPLY_OWED", "MEETING_PREP"])
+})
