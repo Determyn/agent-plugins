@@ -19,12 +19,13 @@ Collect the type (one of the `activityType` values in `references/data-model.md`
 - A meeting that just ended: `get_today_meetings` gives its people, account and deal.
 - A deal's current values: `get_opportunity`.
 - A task to complete or snooze: `search_tasks`.
+- An activity must go on a contact or a lead; a company or a deal alone isn't enough. If none was named, find the deal's people with `get_opportunity_contact_roles` and ask which one. If the deal has none, offer to log it as a completed task on the deal instead.
 
 ## 3. Build one preview
 
 Show everything in one message:
 
-- The activity: its type, the date and time in the user's time zone, the records it goes on, and a short summary.
+- The activity: its type, the date and time in the user's time zone, the contact or lead it goes on and any account or deal, and a short summary.
 - Tasks to create, each with a due date in the user's time zone.
 - Tasks to complete or snooze, with the new date for a snooze.
 - An optional follow-up email, drafted in full.

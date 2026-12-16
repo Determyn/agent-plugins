@@ -2,6 +2,10 @@
 
 Every release of the Determyn plugin. Each version here matches the version in every package.
 
+## 0.1.1
+
+- `log-activity` puts every activity on a contact or a lead, as Determyn requires: it asks which of the deal's people the activity is with, and offers a completed task on the deal when the deal has none.
+
 ## 0.1.0
 
 First public preview.
