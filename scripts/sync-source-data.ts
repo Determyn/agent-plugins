@@ -1,5 +1,5 @@
 // Maintainers only: copies the public-safe parts of Determyn's private checkouts into data/.
-// The checkouts are arguments; nothing here names a private repo, host or path.
+// The checkouts are arguments (a repository or a service folder inside one); nothing here names a private repo, host or path.
 import { execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -26,8 +26,9 @@ export function resolveSha(dir: string, ref: string): string {
   return git(dir, ["rev-parse", "--verify", `${ref}^{commit}`]).trim()
 }
 
+// "./" reads the path from `dir`, so a checkout may be a repository's root or a folder inside it.
 export function readAtRef(dir: string, sha: string, path: string): string {
-  return git(dir, ["show", `${sha}:${path}`])
+  return git(dir, ["show", `${sha}:./${path}`])
 }
 
 // Keeps the outside profile (profile: true), in manifest order, without internal fields.
