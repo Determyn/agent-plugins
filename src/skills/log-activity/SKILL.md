@@ -34,6 +34,8 @@ Show everything in one message:
 - An optional follow-up email, drafted in full.
 <!-- end-if-tool -->
 
+A request for a single change, such as "mark this task done", gets the same preview with its one line and waits for the yes like any other.
+
 <!-- include: writes -->
 
 ## 4. Write in this order

@@ -54,3 +54,11 @@ test("without create_email_draft, the draft steps are gone", async () => {
   const noDraft = generateAll(buildModel(await realInput({ withoutTools: ["create_email_draft"] })))
   for (const [, text] of skillFiles(noDraft, "log-activity")) expect(text).not.toContain("create_email_draft")
 })
+
+test("every copy says the request is never the yes: in the write steps, in the rules and for a single change", () => {
+  for (const [, text] of skillFiles(files, "log-activity")) {
+    expect(text).toMatch(/^3\. Ask "yes \/ edit \/ skip"\. .*The request is never the yes/m)
+    expect(text).toMatch(/^- \*\*Reads run freely\. Writes wait for a yes\.\*\* .*The request is never the yes/m)
+    expect(text).toContain("A request for a single change")
+  }
+})
