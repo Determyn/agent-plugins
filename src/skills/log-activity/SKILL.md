@@ -8,13 +8,15 @@ license: Apache-2.0
 
 Log what happened and its follow-ups, after one preview and the user's yes.
 
+If the user only asks what happened, such as "what did we last discuss with Acme?", that is a read, not a log. Answer from `search_activities`, link each activity you mention, and stop: don't offer to log anything.
+
 ## 1. What happened
 
 Collect the type (one of the `activityType` values in `references/data-model.md`), when it happened, who was there, the outcome, and the next steps agreed. If the type or the person is unclear, ask once.
 
 ## 2. Find the records
 
-- A company or a deal: `find_records`. A person: `search_contacts`.
+- A company, a deal or a person by name: `find_records`. It searches accounts, contacts, leads and deals together, so it also shows when a person is a lead. `search_contacts` searches contacts only.
 - A meeting that just ended: `get_today_meetings` gives its people, account and deal.
 - A deal's current values: `get_opportunity`.
 - A task to complete or snooze: `search_tasks`.
@@ -52,7 +54,7 @@ A request for a single change, such as "mark this task done", gets the same prev
 
 ## 5. Check and report
 
-Read back what you wrote (`search_activities` for the activity, `get_opportunity` for a deal) and report each change with its link. If a record belongs to someone else, name its owner.
+Read back what you wrote (`search_activities` for the activity, `search_tasks` for a task, `get_opportunity` for a deal) and report each change with its link. If a record belongs to someone else, name its owner.
 
 If a tool you need isn't available, do the rest, then say what you couldn't do and why.
 

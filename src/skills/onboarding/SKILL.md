@@ -22,11 +22,11 @@ Work it out from the Determyn tools you can see:
 - **Draft email:** the tool that saves email drafts is there.
 - **Admin data:** `list_audit_log` is there.
 
-For each one that's missing, say what it means and who can grant it, in the words of `references/rules.md`.
+For each one that's missing, say what it means and who can grant it, in the words of `references/rules.md`. Claim only what the tools you can see support.
 
 ## 3. The team
 
-Call `list_teams` and `list_users` for the user's team and the people in it, by name and role only. Don't list anyone's contact details.
+Call `list_teams` and `list_users` for the user's team and the people in it, by name and role only. Show no email address or phone number, the user's own included. If a call is refused, say so in the words of `references/rules.md` and carry on with the rest.
 
 ## 4. The pipeline
 
@@ -35,7 +35,16 @@ Call `list_teams` and `list_users` for the user's team and the people in it, by 
 
 ## 5. Summary
 
-At most ten lines: who the user is, what this agent may do, their team, and their pipeline. Then five things to try:
+Ten lines at most before the things to try, counting every line. No introduction, no headings and no nested bullets. One line each:
+
+- Who the user is: name, role and time zone.
+- What this agent may do.
+- What's missing and who can grant it. Leave this line out when nothing is missing.
+- The team: its name and its people, naming five at most.
+- The deal stages, in order.
+- The custom fields worth knowing, five at most.
+
+Then five things to try:
 
 - "Give me my morning brief" ([[skill:daily-brief]])
 - "Prep me for my next meeting" ([[skill:meeting-prep]])

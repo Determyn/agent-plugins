@@ -46,3 +46,29 @@ test("the Gemini Agent package lists the five real skills, prefixed and sorted",
     "./skills/determyn/SKILL.md",
   ])
 })
+
+test("get_current_user comes before any other tool, and a person is found with find_records", () => {
+  for (const [, text] of skillFiles(files, "determyn")) {
+    expect(text).toContain("Call `get_current_user` before any other Determyn tool")
+    expect(text).toMatch(/A company, a deal or a person by name: `find_records`/)
+    expect(text).toContain("`search_contacts` searches contacts only")
+  }
+})
+
+test("every skill's short rules cover links, weekdays, failed calls and missing tools", () => {
+  for (const skill of ["determyn", "daily-brief", "meeting-prep", "log-activity", "onboarding"]) {
+    for (const [path, text] of skillFiles(files, skill)) {
+      expect(text, path).toContain("never build a link from an ID")
+      expect(text, path).toContain("add a weekday only when a tool or the user gave it")
+      expect(text, path).toContain("A call that failed tells you nothing about the record")
+      expect(text, path).toContain("A tool that is missing or refused means access wasn't granted")
+    }
+  }
+})
+
+test("references/rules.md tells a tool that wasn't granted from one Determyn doesn't have", () => {
+  for (const [path, text] of [...files].filter(([p]) => p.endsWith("/references/rules.md"))) {
+    expect(text, path).toContain("The audit log and the change batches are admin data")
+    expect(text, path).toContain("beyond the ones the skill names")
+  }
+})

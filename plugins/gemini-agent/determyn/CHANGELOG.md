@@ -2,6 +2,15 @@
 
 Every release of the Determyn plugin. Each version here matches the version in every package.
 
+## 0.1.3
+
+- A person is looked up with `find_records`, which searches contacts and leads together; `search_contacts` is for contacts only.
+- `daily-brief` keeps Determyn's order: it no longer re-ranks, merges or drops Do today items, and "More: ask for the rest." is its last line.
+- `meeting-prep` reads the account and the deal themselves, links every record it names, says when a person has no role on the deal, and says who can grant the audit log.
+- `onboarding`'s summary has a fixed shape of ten lines at most, and shows no email address.
+- `log-activity` answers a question about past activity without offering to log anything, and reads a completed task back.
+- Every skill's rules: never build a link from an ID, add a weekday only when a tool or the user gave it, and a failed call says nothing about the record. A missing tool means the access wasn't granted.
+
 ## 0.1.2
 
 - A request is never the yes. Every skill's rules now say that the yes is the user's reply to the preview, however clear the request was. Before, `log-activity` could complete a task straight from "mark this task done" when exactly one task matched.

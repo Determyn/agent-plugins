@@ -41,3 +41,12 @@ test("with both email tools removed, the email step is gone", async () => {
     expect(text).toContain("email wasn't checked")
   }
 })
+
+test("reads the account and the deal themselves, links every record, and names who can grant the audit log", () => {
+  for (const [, text] of skillFiles(files, "meeting-prep")) {
+    expect(text).toContain("Read both, even when a search already listed the deal")
+    expect(text).toContain("say that no role is recorded")
+    expect(text).toContain("Link every record you name")
+    expect(text).toContain("the deal's own history, not the audit log")
+  }
+})
