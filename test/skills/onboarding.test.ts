@@ -41,3 +41,12 @@ test("a Gemini command exists, and the body is read-only and points at the other
       expect(text).toContain(prefixed ? `\`determyn-${skill}\`` : `\`${skill}\``)
   }
 })
+
+test("the summary is capped at ten lines with a fixed shape, and shows no email address", () => {
+  for (const [, text] of skillFiles(files, "onboarding")) {
+    expect(text).toContain("Ten lines at most")
+    expect(text).toContain("no nested bullets")
+    expect(text).toContain("the user's own included")
+    expect(text).toContain("Claim only what the tools you can see support")
+  }
+})

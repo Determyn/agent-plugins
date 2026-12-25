@@ -62,3 +62,12 @@ test("every copy says the request is never the yes: in the write steps, in the r
     expect(text).toContain("A request for a single change")
   }
 })
+
+test("a read request is answered and not logged, and a task is read back with search_tasks", () => {
+  for (const [, text] of skillFiles(files, "log-activity")) {
+    expect(text).toContain("that is a read, not a log")
+    expect(text).toContain("don't offer to log anything")
+    expect(text).toContain("`search_tasks` for a task")
+    expect(text).toMatch(/A company, a deal or a person by name: `find_records`/)
+  }
+})

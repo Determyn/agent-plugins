@@ -10,7 +10,7 @@ Determyn is the user's CRM. This skill confirms the connection, sends each reque
 
 ## First, once per conversation
 
-Call `get_current_user` before anything else, and note the user's name, role and time zone. If it fails, stop and say: "Determyn isn't connected yet. Connect it in your agent's connector or MCP settings and sign in with your Determyn account." For any other refusal, use the words in `references/rules.md`.
+Call `get_current_user` before any other Determyn tool, lookups included, and note the user's name, role and time zone. It goes first because it proves the connection works and gives the time zone every date is shown in. If it fails, stop and say: "Determyn isn't connected yet. Connect it in your agent's connector or MCP settings and sign in with your Determyn account." For any other refusal, use the words in `references/rules.md`.
 
 ## What Determyn holds
 
@@ -33,8 +33,8 @@ Call `get_current_user` before anything else, and note the user's name, role and
 
 ## Answering anything else
 
-- A company or a deal by name: start with `find_records`. A person: `search_contacts`.
-- Then read the record itself, and link it with the `url` its tool returned.
+- A company, a deal or a person by name: `find_records`. It searches accounts, contacts, leads and deals together, so it also shows when a person is a lead. `search_contacts` searches contacts only, also by email, phone, title or account.
+- Then read the record itself (`get_account`, `get_contact`, `get_opportunity`), and link it with the `url` its tool returned.
 - Values and their labels are in `references/data-model.md` and `references/stages.md`; how the Do today list is built is in `references/today-rules.md`.
 - To change anything, follow the Writes rules in `references/rules.md`, or hand over to [[skill:log-activity]].
 

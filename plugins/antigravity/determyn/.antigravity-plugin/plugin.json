@@ -3,7 +3,7 @@
   "name": "determyn",
   "displayName": "Determyn",
   "description": "Your Determyn CRM in your agent: morning brief, meeting prep and call logging. Every write waits for your yes; email is drafted, never sent.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Give me my morning brief",

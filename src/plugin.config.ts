@@ -3,7 +3,7 @@ import { defineConfig } from "../generator/config-types.ts"
 export default defineConfig({
   name: "determyn",
   displayName: "Determyn",
-  version: "0.1.2",
+  version: "0.1.3",
   preview: true,
   description:
     "Work your Determyn CRM from your AI agent: a morning brief, meeting prep and logging calls with follow-ups. Reads run freely; every write is shown first and waits for your yes. Email is drafted, never sent.",

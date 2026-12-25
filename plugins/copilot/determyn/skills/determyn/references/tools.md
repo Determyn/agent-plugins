@@ -4,7 +4,7 @@ These are the tools you may see. Which ones you actually have depends on what th
 
 - `get_account` · reads · One account by id: owner, rating, type and its key fields.
 - `get_contact` · reads · One person by id: their account, role, status and contact details.
-- `search_contacts` · reads · Find a person by name or email.
+- `search_contacts` · reads · Search contacts only, by name, email, phone, title or account name.
 - `get_opportunity` · reads · One deal by id: stage, amount, close date, forecast category and next step.
 - `search_opportunities` · reads · Deals of an account, a contact or a parent deal. It can't search by name: use `find_records` for that.
 - `get_opportunity_contact_roles` · reads · The people on a deal and their roles (champion, decision maker and so on).
@@ -14,7 +14,7 @@ These are the tools you may see. Which ones you actually have depends on what th
 - `search_tasks` · reads · Find tasks by assignee, record, type, status, priority or due date. Suggested tasks appear only when you ask for that status.
 - `get_task_queue` · reads · One bucket of the user's open tasks (overdue, today, this week, upcoming, unscheduled), by due date.
 - `get_entity_summary` · reads · Determyn's stored brief for an account, contact or deal, with how fresh it is. It never starts a new one.
-- `get_current_user` · reads · Who the user is: name, role and time zone. Call it once per conversation, before anything else.
+- `get_current_user` · reads · Who the user is: name, role and time zone. Call it once per conversation, before any other tool.
 - `list_users` · reads · People in the workspace, with their roles and managers.
 - `list_teams` · reads · Teams in the workspace and who is in them.
 - `get_pipeline_health` · reads · A summary of the open pipeline in a scope: amounts by stage, coverage and risks.
@@ -26,7 +26,7 @@ These are the tools you may see. Which ones you actually have depends on what th
 - `get_today_signals` · reads · Recent signals, newest first: accounts gone quiet, deals pushed or single-threaded, email events.
 - `list_deals` · reads · The user's open deals in one list: top deals, deals that need attention, or deals missing data.
 - `get_forecast` · reads · The forecast for this month, this quarter or next quarter, by forecast category.
-- `find_records` · reads · Find an account, lead or deal by name; start here when the user names a company or a deal.
+- `find_records` · reads · Find an account, contact, lead or deal by name; start here when the user names a company, a deal or a person.
 
 ## `crm.write`
 
