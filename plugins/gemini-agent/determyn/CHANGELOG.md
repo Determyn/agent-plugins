@@ -2,6 +2,10 @@
 
 Every release of the Determyn plugin. Each version here matches the version in every package.
 
+## 0.1.4
+
+- `meeting-prep` reads the account in a step of its own, reads every attendee who is a contact, and ties each role on the deal to a person by its contact ID. The offer to log the meeting is part of the prep, and a closing check covers the reads, the links and the roles.
+
 ## 0.1.3
 
 - A person is looked up with `find_records`, which searches contacts and leads together; `search_contacts` is for contacts only.

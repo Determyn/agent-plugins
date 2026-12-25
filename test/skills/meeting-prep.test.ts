@@ -44,9 +44,27 @@ test("with both email tools removed, the email step is gone", async () => {
 
 test("reads the account and the deal themselves, links every record, and names who can grant the audit log", () => {
   for (const [, text] of skillFiles(files, "meeting-prep")) {
-    expect(text).toContain("Read both, even when a search already listed the deal")
+    expect(text).toContain("- **Account:** `get_account`.")
+    expect(text).toContain("- **Deal:** `get_opportunity`, even when a search already listed the deal")
     expect(text).toContain("say that no role is recorded")
     expect(text).toContain("Link every record you name")
     expect(text).toContain("the deal's own history, not the audit log")
+  }
+})
+
+test("reads every attendee and ties each role to a person by its contact ID", () => {
+  for (const [, text] of skillFiles(files, "meeting-prep")) {
+    expect(text).toContain("every attendee Determyn has as a contact with `get_contact`, one call each")
+    expect(text).toContain("Each role comes back with a `contactId` and no name")
+    expect(text).toContain("A role you can't match belongs to nobody you can name")
+  }
+})
+
+test("offers log-activity inside the prep and ends with a check of reads, links and roles", () => {
+  for (const [, text] of skillFiles(files, "meeting-prep")) {
+    expect(text).toMatch(/^- \*\*After:\*\* one line offering `(determyn-)?log-activity`/m)
+    expect(text).toContain("## 4. Check before you send")
+    expect(text).toContain("the ones mentioned in passing too")
+    expect(text).not.toContain("Afterwards, offer")
   }
 })
