@@ -68,3 +68,29 @@ test("offers log-activity inside the prep and ends with a check of reads, links 
     expect(text).not.toContain("Afterwards, offer")
   }
 })
+
+test("opens with a line linking the account and the deal, and gives every other name a place", () => {
+  for (const [, text] of skillFiles(files, "meeting-prep")) {
+    expect(text).toContain("One screen, in this order:")
+    expect(text).toContain("- **First line:** the meeting's title, its date and time, then the account and the deal as links")
+    expect(text).toContain("- **Also named:** everyone else the prep mentions who isn't attending")
+    expect(text).toContain("- **A person** you name anywhere is under Who or Also named.")
+    expect(text).toContain("- **A group of records**")
+    expect(text).toContain("is a list of links: up to five, then how many more")
+    expect(text).toContain("never a bare name")
+  }
+})
+
+test("gives Determyn's stored brief its own line, present or not", () => {
+  for (const [, text] of skillFiles(files, "meeting-prep")) {
+    expect(text).toContain("- **Determyn's brief:** what the stored brief says, in a line or two, and how fresh it is. If there is none, say so.")
+  }
+})
+
+test("the closing check covers the first line, the names and the time zone", () => {
+  for (const [, text] of skillFiles(files, "meeting-prep")) {
+    expect(text).toContain("- The first line links the account and the deal.")
+    expect(text).toContain("- Read your draft once for names:")
+    expect(text).toContain("converted from the UTC timestamp the tool returned")
+  }
+})
