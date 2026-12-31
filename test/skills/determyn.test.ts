@@ -60,6 +60,7 @@ test("every skill's short rules cover links, weekdays, failed calls and missing 
     for (const [path, text] of skillFiles(files, skill)) {
       expect(text, path).toContain("never build a link from an ID")
       expect(text, path).toContain("add a weekday only when a tool or the user gave it")
+      expect(text, path).toContain("Convert UTC timestamps to the user's time zone, and add a weekday")
       expect(text, path).toContain("A call that failed tells you nothing about the record")
       expect(text, path).toContain("A tool that is missing or refused means access wasn't granted")
     }
@@ -70,5 +71,6 @@ test("references/rules.md tells a tool that wasn't granted from one Determyn doe
   for (const [path, text] of [...files].filter(([p]) => p.endsWith("/references/rules.md"))) {
     expect(text, path).toContain("The audit log and the change batches are admin data")
     expect(text, path).toContain("beyond the ones the skill names")
+    expect(text, path).toContain("A timestamp ending in `Z` is UTC: convert it first")
   }
 })

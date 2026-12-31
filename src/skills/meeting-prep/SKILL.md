@@ -33,24 +33,32 @@ If an email tool isn't available, say that email wasn't checked and why.
 
 ## 3. The prep
 
-One screen:
+One screen, in this order:
 
+- **First line:** the meeting's title, its date and time, then the account and the deal as links: `**<title>** · <date, time> · [<account>](<url>) · [<deal>](<url>)`. If the meeting has no account or no deal in Determyn, say so there.
 - **Who:** each attendee, their title, and their role on the deal. If a person has no role on it, say that no role is recorded.
+- **Also named:** everyone else the prep mentions who isn't attending, such as a person on a note, in a thread or with a role on the deal, each with their link and why they matter. Leave the line out when there is nobody.
 - **Where the deal stands:** stage, amount, close date and next step.
-- **Lately:** the last few touches and what came of them.
-- **Open items:** open tasks and anything promised.
+- **Determyn's brief:** what the stored brief says, in a line or two, and how fresh it is. If there is none, say so.
+- **Lately:** the last few touches and what came of them, one line each, with the touch's link.
+- **Open items:** open tasks, each with its link, and anything promised.
 - **Questions to ask:** three to five, each grounded in something you read.
 - **Risks:** anything stale, stuck or resting on one person.
 - **After:** one line offering [[skill:log-activity]] to log the meeting once it has happened.
 
-Link every record you name with the `url` its tool returned: each person, the account, the deal, and each activity, email thread and task. A person who came only from the deal's roles has no link until you read them with `get_contact`.
+Link every record you name with the `url` its tool returned: each person, the account, the deal, and each activity, email thread and task. Write the link the first time the record appears: never a bare name, and never a bare description such as "a call on Nov 13" for a call you read.
+
+- **A person** you name anywhere is under Who or Also named. One who came only from the deal's roles has no link until you read them with `get_contact`. Someone Determyn doesn't have as a contact is plain text: say they aren't in Determyn.
+- **A group of records**, such as duplicate deals, the account's other deals or older calls, is a list of links: up to five, then how many more. If the list isn't worth the space, give only the count, with no names.
 
 If the user also asks for something this agent wasn't given, such as the audit log, do the prep anyway, then say what's missing and who can grant it, in the words of `references/rules.md`. `get_opportunity_change_events` is the deal's own history, not the audit log: say so when you use it.
 
 ## 4. Check before you send
 
 - You called `get_account`, `get_opportunity`, and `get_contact` for every attendee who is a contact. Call now whichever is missing.
-- Every record the prep names carries the `url` its tool returned, the ones mentioned in passing too: another contact, a second deal, a call, an email thread.
+- The first line links the account and the deal.
+- Read your draft once for names: every person is under Who or Also named, and every account, deal, call, email thread and task is a link where it first appears, the ones mentioned in passing too. A group is a list of links or a bare count.
+- Every date and time is in the user's time zone, converted from the UTC timestamp the tool returned.
 - Each role sits on the person whose `contactId` it came with.
 - The last line offers [[skill:log-activity]].
 

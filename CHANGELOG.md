@@ -2,6 +2,11 @@
 
 Every release of the Determyn plugin. Each version here matches the version in every package.
 
+## 0.1.5
+
+- `meeting-prep` opens with one line that links the account and the deal, and lists everyone it mentions who isn't attending on an "Also named" line with their link. Determyn's stored brief has a line of its own, which says so when there is none. A group of records, such as duplicate deals, is a list of links or a bare count, never names without links.
+- Every skill's rules: a UTC timestamp is converted to the user's time zone before its date is written or it is called "today" or "yesterday".
+
 ## 0.1.4
 
 - `meeting-prep` reads the account in a step of its own, reads every attendee who is a contact, and ties each role on the deal to a person by its contact ID. The offer to log the meeting is part of the prep, and a closing check covers the reads, the links and the roles.
